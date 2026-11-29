@@ -3,7 +3,7 @@
 zeemanpb is built for fast line fitting in magnetic-confinement fusion (MCF) plasmas.
 This document lists the physics it leaves out. For each item it gives when the item
 starts to matter, how large it is under typical MCF conditions, how much work adding
-it would take, and how it would change the hot-call time of a fit.
+it would take, and how much it would slow the hot call of a fit.
 
 ## What is included
 
@@ -25,22 +25,22 @@ it would take, and how it would change the hot-call time of a fit.
 
 ## Summary
 
-Hot-call times are for one `LineModel` / `StarkLineModel` evaluation at a new B
-(Windows, numpy + MKL). "Work" is the development effort including tests:
+The hot-call cost is the estimated slowdown of one `LineModel` / `StarkLineModel`
+evaluation at a new B. "Work" is the development effort including tests:
 **S** ≈ up to a day, **M** ≈ a few days, **L** ≈ a week or more.
 
-| # | Missing physics | Starts to matter (MCF) | Typical size | Work | Hot-call time: now → with it (est.) | Advice |
+| # | Missing physics | Starts to matter (MCF) | Typical size | Work | Hot-call cost with it (est.) | Advice |
 |---|---|---|---|---|---|---|
-| 1 | Diamagnetic (B²) Zeeman, part within each l | B ≳ 5–10 T, low Z, n ≥ 3 | D Balmer α at 12.5 T: 2–4 mÅ; C VI 8→7 at 2.5 T: < 0.1 mÅ | S (hydrogen-like), M (LS: needs ⟨r²⟩ data) | unchanged (+ ~1–3 µs) | Worth adding as an option |
-| 1b | Diamagnetic l-mixing (Δl = ±2) | Near or above `field_limit` (B ~ Z²·5·10⁴/n⁴ T) | Small below the limit | M | D I: 44 → ~85 µs; C VI: 116 µs → ~1.5–2.8 ms | Only via `StarkLineModel`'s full-shell route; not for fits |
-| 2 | Hyperfine structure | ³He triplet lines; H/D/T, ⁹Be, ¹¹B only at high resolution and low Ti | ³He 2³S/2³P ≈ 0.2 cm⁻¹ (≈ 0.07 Å at 5876 vs 0.26 Å Doppler at 1 eV); D ≤ 3 mÅ | M (LS + JSON fields), L (cross-J terms, quadrupole) | He I 5876: 65 → ~140 µs; D I 3→2: 44 → ~230 µs | Only for ³He triplets |
-| 3 | Singlet–triplet mixing data in the line file | He I near level crossings (3¹D/3³D at ≈ 3.6 T), intercombination lines | α ~ 10⁻²: intensities ~10⁻⁴, except near crossings | S (JSON format for multi-term manifolds + data) | He I 6678: ~20 → ~85 µs | Cheap; add when the data exist |
+| 1 | Diamagnetic (B²) Zeeman, part within each l | B ≳ 5–10 T, low Z, n ≥ 3 | D Balmer α at 12.5 T: 2–4 mÅ; C VI 8→7 at 2.5 T: < 0.1 mÅ | S (hydrogen-like), M (LS: needs ⟨r²⟩ data) | about unchanged | Worth adding as an option |
+| 1b | Diamagnetic l-mixing (Δl = ±2) | Near or above `field_limit` (B ~ Z²·5·10⁴/n⁴ T) | Small below the limit | M | D I: ~×2; C VI: ~×13–24 | Only via `StarkLineModel`'s full-shell route; not for fits |
+| 2 | Hyperfine structure | ³He triplet lines; H/D/T, ⁹Be, ¹¹B only at high resolution and low Ti | ³He 2³S/2³P ≈ 0.2 cm⁻¹ (≈ 0.07 Å at 5876 vs 0.26 Å Doppler at 1 eV); D ≤ 3 mÅ | M (LS + JSON fields), L (cross-J terms, quadrupole) | He I 5876: ~×2; D I 3→2: ~×5 | Only for ³He triplets |
+| 3 | Singlet–triplet mixing data in the line file | He I near level crossings (3¹D/3³D at ≈ 3.6 T), intercombination lines | α ~ 10⁻²: intensities ~10⁻⁴, except near crossings | S (JSON format for multi-term manifolds + data) | He I 6678: ~×4 | Cheap; add when the data exist |
 | 4 | Motional Stark field of thermal ions (v×B) | Hardly ever: single-field tests give up to about 0.35 % change in RMS width for C VI, He II, D at MCF Ti and B | Negligible | M (velocity average) | ×N_v (10–30) of `StarkLineModel` | Not needed |
 | 4b | Motional Stark for beams and fast ions (MSE, beam emission, fast-ion D-α) | E = v×B ~ 10⁶–10⁷ V/m | Dominant (Stark ≫ Zeeman) | already possible (`StarkLineModel` at the beam's E) | as `StarkLineModel` | Already covered |
-| 5 | Quadratic Stark / mixing between n shells | Beam emission at E ≳ 10⁷ V/m; high n | D n = 3 at 5·10⁶ V/m: ~0.02 cm⁻¹ (~8 mÅ), 10⁻³ of the linear term | M | D I: 137 → ~400 µs; C VI: 1.5 → ~13 ms | Add only for MSE work at high beam energy |
-| 6 | Plasma microfield (Stark) broadening | High n, low Z, n_e ≳ 10²⁰ m⁻³ (divertor, detachment) | Balmer α at 10²⁰ m⁻³: ~0.02 Å; high-n Balmer: dominant | L | 10–1000× (profile from a microfield distribution) | Out of scope: use StarkZee |
-| 7 | Field-induced forbidden components of LS lines (e.g. He I 4471/4922 2p–4f, 2p–4d) | n_e ≳ 10¹⁹–10²⁰ m⁻³ | Density diagnostic; forbidden components grow ∝ F² | L | as 6 | Out of scope: use StarkZee |
-| 8 | Different Lorentzian width per component | Natural or impact widths that differ between components | Small for MCF lines | S | Profile: split Voigt 6 ms + one Lorentzian factor per width class (direct FFT Voigt 31 ms × N_widths; per-component scipy Voigt ~490 ms) | Add width classes if ever needed |
+| 5 | Quadratic Stark / mixing between n shells | Beam emission at E ≳ 10⁷ V/m; high n | D n = 3 at 5·10⁶ V/m: ~0.02 cm⁻¹ (~8 mÅ), 10⁻³ of the linear term | M | `StarkLineModel`: D I ~×3; C VI ~×9 | Add only for MSE work at high beam energy |
+| 6 | Plasma microfield (Stark) broadening | High n, low Z, n_e ≳ 10²⁰ m⁻³ (divertor, detachment) | Balmer α at 10²⁰ m⁻³: ~0.02 Å; high-n Balmer: dominant | L | 10–1000× (profile from a microfield distribution) | Out of scope: use a Stark-broadening code |
+| 7 | Field-induced forbidden components of LS lines (e.g. He I 4471/4922 2p–4f, 2p–4d) | n_e ≳ 10¹⁹–10²⁰ m⁻³ | Density diagnostic; forbidden components grow ∝ F² | L | as 6 | Out of scope: use a Stark-broadening code |
+| 8 | Different Lorentzian width per component | Natural or impact widths that differ between components | Small for MCF lines | S | Profile: one Lorentzian factor per width class in the split method (direct FFT Voigt: ×N_widths; per-component scipy Voigt: ~×80) | Add width classes if ever needed |
 | 9 | Non-statistical sub-level populations (alignment) | Beam- or CX-excited, anisotropic excitation | Up to a few % in π/σ ratios | S (M-population weights); M (density matrix) | unchanged | Small, optional |
 | 10 | B and v varying along the line of sight | Long chords, high field gradient | Broadening comparable to Zeeman spread | S (sum over B points); M (batched call) | ×N_B hot calls (batched: est. ~0.3–0.5× per extra point) | Add batched B evaluation if LOS integration is used |
 | 11 | Polarization optics in the Zeeman route (Stokes vector, polarizer angle) | Polarimetric measurements | — (geometry, not a correction) | S | unchanged | Done: `Polarizer`, Stokes I, Q, V |
@@ -57,7 +57,7 @@ Hot-call times are for one `LineModel` / `StarkLineModel` evaluation at a new B
 k = 4.97·10⁻⁷ cm⁻¹ per T² per a0², and for hydrogen-like states
 ⟨r²⟩ = n²(5n² + 1 − 3l(l+1))/(2Z²) a0². The operator has rank 0 and rank 2 in L. It
 conserves M_L, M_S and so M_J, and couples l with l and l ± 2. Isler's code and the
-xPaschen C code leave it out too; StarkZee includes it (`quadratic_zeeman=True`).
+xPaschen C code leave it out too.
 
 **When it matters.** It grows as B²·n⁴/Z², so low-Z, high-n lines at high field are
 affected most. Line shifts (upper minus lower, averaged over M):
@@ -78,13 +78,14 @@ needed, for example for the isotope-ratio work.
   same M block (j = l ± ½ for hydrogen-like ions, J, J ± 1, J ± 2 of one LS term), so
   the blocks don't change. Precompute a third template per block and solve
   H = H0 + x·Z + x²·Q, with x = μ_B·B. This is one more multiply-add on the stack, so
-  the hot call gets only a few µs slower. Hydrogen-like ions have ⟨r²⟩ in closed form
+  the hot call is barely slower. Hydrogen-like ions have ⟨r²⟩ in closed form
   (S). LS lines need ⟨r²⟩ of the radiating electron, from a hydrogenic estimate
   (quantum defect) or a new JSON field (M).
 * *Full l-mixing (option 1b).* Δl = ±2 merges all l of a shell into one manifold per
   M_J. Measured on the engine structure for C VI 8→7: 994 → 3266 component pairs and
-  2×2 → 15×15 blocks, so 116 µs → ~2.8 ms. The dense full-shell route of
-  `StarkLineModel` does the same physics in ~1.5 ms; for that model the B² operator is
+  2×2 → 15×15 blocks, so the hot call gets about 24× slower. The dense full-shell
+  route of `StarkLineModel` does the same physics at about 13× today's `LineModel`
+  call; for that model the B² operator is
   just one more fixed matrix, at no extra cost. Below `field_limit` the l-mixing
   correction is small, so option 1 is the one for fitting.
 
@@ -119,9 +120,8 @@ levels and may vanish.
   manifolds naturally, because those already couple J levels.
 
 **Speed (engine structure, measured on synthetic blocks).**
-* He I 5876 with I = ½: 24 → 48 states, 3×3 → 6×6 blocks, 71 → 272 pairs; about ×2.2,
-  so 65 → ~140 µs.
-* D I 3→2 with I = 1: 54 → 412 pairs; about ×5, so 44 → ~230 µs.
+* He I 5876 with I = ½: 24 → 48 states, 3×3 → 6×6 blocks, 71 → 272 pairs; about ×2.2.
+* D I 3→2 with I = 1: 54 → 412 pairs; about ×5.
 
 Lines without nuclear spin keep today's speed.
 
@@ -136,8 +136,8 @@ atomic-structure calculations.
   bring in intercombination components. With α ~ 10⁻², those components carry
   ~10⁻⁴ of the intensity away from crossings.
 * **Work:** S.
-* **Speed:** He I 6678 alone has 1×1 blocks, about 20 µs. With 3¹D+3³D / 2¹P+2³P it
-  has 4×4 blocks and 130 pairs, about 85 µs.
+* **Speed:** He I 6678 alone has 1×1 blocks. With 3¹D+3³D / 2¹P+2³P it has 4×4
+  blocks and 130 pairs, about 4× slower.
 
 ### 4. Motional Stark field (v×B)
 
@@ -169,12 +169,12 @@ angle.
 * **Work:** M. Add the n ± 1 shells to the basis, with the n ≠ n′ elements of z from
   the existing Gordon integrals.
 * **Speed:** the dense eigh of the upper shell goes from 128 to 388 states for C VI
-  (0.78 → 8.2 ms), and the lower from 98 to 298 (0.48 → 4.3 ms). So C VI gets about
-  1.5 → ~13 ms; D I 3→2 (18 → 58 and 8 → 28 states) about 137 → ~400 µs.
+  (about ×10), and the lower from 98 to 298 (about ×9). So a C VI call gets about 9×
+  slower, and D I 3→2 (18 → 58 and 8 → 28 states) about 3×.
 
 ### 6–7. Plasma microfield broadening and field-induced forbidden components
 
-These are the core of StarkZee: microfield distributions, ion dynamics, electron
+They need a Stark line-shape code: microfield distributions, ion dynamics, electron
 impact operators (PPP/FFM), and E-field coupling between the LS terms of one n (He I
 4d–4f–4p).
 
@@ -183,16 +183,15 @@ impact operators (PPP/FFM), and E-field coupling between the LS terms of one n (
   are Stark-dominated.
 * **Speed:** a profile needs many field values or a frequency-domain solver, so it is
   10–1000× slower than the hot calls here.
-* **Advice:** keep it out of zeemanpb and use StarkZee.
+* **Advice:** keep it out of zeemanpb and use a dedicated Stark-broadening code.
 
 ### 8. Per-component Lorentzian widths
 
-Today all components share one Lorentzian, so a Voigt profile is one FFT convolution:
-6.1 ms for C VI 8→7 on 4000 points with the split method (31 ms with the direct FFT
-Voigt). The split method already sums its width groups in Fourier space before the
+Today all components share one Lorentzian, so a Voigt profile is one FFT convolution.
+The split method already sums its width groups in Fourier space before the
 Lorentzian factor; different Lorentzian widths would group the components by width
 class as well and apply one Lorentzian factor per class before the single inverse FFT,
-a small extra cost. The alternative is the per-component scipy Voigt (490 ms). For MCF
+a small extra cost. The alternative, the per-component scipy Voigt, is about 80× slower. For MCF
 lines the natural and impact widths are small and nearly equal across a multiplet, so
 this isn't needed.
 
@@ -226,11 +225,10 @@ been measured.
 * **Engine structures (items 1b, 2, 3).** A synthetic benchmark builds each case's
   exact M-block sizes and |ΔM| ≤ 1 pair list, then times the engine's hot path (padded
   stack, closed-form 2×2 or batched `eigh`, gathered amplitudes) on random matrices.
-  On today's structures it reproduces the measured hot calls to 85–90 % (He I 5876: 57
-  vs 65 µs; D I 3→2: 37 vs 44 µs; C VI 8→7: 106 vs 116 µs). The ratio of new to
-  current synthetic time is applied to the measured time.
-* **`StarkLineModel` items (1b, 5).** Dense `numpy.linalg.eigh` timings for the shell
-  sizes involved.
+  On today's structures it reproduces the measured hot calls to 85–90 %. The ratio
+  of new to current synthetic time is the cost factor.
+* **`StarkLineModel` items (1b, 5).** Ratios of dense `numpy.linalg.eigh` times for the
+  shell sizes involved.
 * **Physical sizes.** Analytic hydrogenic ⟨r²⟩ and Stark formulas (items 1, 5),
   direct `StarkLineModel` runs (item 4), and literature hyperfine constants (item 2).
   The values are order-of-magnitude, meant to show when an effect matters, not to

@@ -17,7 +17,7 @@ Evaluation:
   Gaussian sum convolved with a single Lorentzian. On a uniform wavelength grid the
   convolution is done by FFT on a fine grid aligned with the output points (the
   trapezoid sum is exact to double precision for steps below :math:`\sigma/2` and
-  :math:`\gamma/4`); other grids use :func:`scipy.special.voigt_profile` per component.
+  :math:`\gamma/4`); other grids use :obj:`scipy.special.voigt_profile` per component.
 - **Split** (``method="split"``, uniform grids): the components are grouped by width,
   and in group g every Gaussian variance is split as
   :math:`\sigma_i^2 = \sigma_{r,g}^2 + \sigma_{s,i}^2`. Each component is spread on a

@@ -88,7 +88,7 @@ Observation geometry and polarisation:
   (I + Q cos 2ψ)/2 and a circular analyser (I ± V)/2, so one Stokes evaluation serves
   any polarizer angle.
 
-Wavelengths between 2000 and 20 000 Å are converted to air with the Peck & Reeder formula of NIST ASD (standard air); outside that range they stay in vacuum, as in NIST ASD and StarkZee.
+Wavelengths between 2000 and 20 000 Å are converted to air with the Peck & Reeder formula of NIST ASD (standard air); outside that range they stay in vacuum, as in NIST ASD.
 
 Profiles are Voigt functions per component. The Gaussian width combines Doppler
 (Ti) and instrument FWHM in quadrature; the Lorentzian width is given directly.
@@ -231,16 +231,6 @@ mixes l and M. Its components therefore have no single ΔM (`delta_m` is `None`)
 The polarization is either unpolarized (`"all"`), unweighted (`"none"`) or a
 polarizer angle.
 
-Hot time per call (B changed every call; Windows, numpy with MKL):
-
-| line | `components(B)` | `LineModel` | `StarkLineModel` |
-|---|---|---|---|
-| C III 4647 | 72 µs | 52 µs | |
-| He I 5876 | 88 µs | 65 µs | |
-| D I 6561 (3→2) | 65 µs | 44 µs | 137 µs |
-| He II 4686 (4→3) | 81 µs | 57 µs | 252 µs |
-| C VI 5290 (8→7) | 168 µs | 116 µs | 1.5 ms |
-
 ### Main names
 
 | Object | Purpose |
@@ -329,13 +319,6 @@ python -c "from zeemanpb import angular; print(angular.BACKEND)"   # check: prin
 ```
 
 The gain shows only in the first calculation of a line, before the symbols are cached.
-Timings for C VI 8→7 (392 states, 994 component pairs):
-
-| | exact | pywigxjpf |
-|---|---|---|
-| first call (empty symbol cache) | 22 ms | 17 ms |
-| new `LSTransition` object, cached symbols | 12 ms | 12 ms |
-| `components(B)` again on the same object (new field) | 0.17 ms | 0.17 ms |
 
 A new object builds its basis, dipole matrices and component list once (cached on
 the object), so reuse the object when scanning the field. At each field the M blocks
@@ -343,34 +326,14 @@ of all its manifolds are centred on their mean energy, padded into one stack and
 diagonalized in a single call: a closed form for 2×2 blocks (every hydrogen-like
 line), one batched `eigh` otherwise.
 
-### Profile speed
+### Profile evaluation
 
 `line_profile` uses the optional package [numexpr](https://pypi.org/project/numexpr/)
-(multi-threaded exponentials, included in Anaconda) when it is installed. For the
-C VI 8→7 line (994 components, 4000 points):
-
-| profile | split (auto) | direct, numexpr | direct, numpy | per-component scipy Voigt |
-|---|---|---|---|---|
-| Gaussian (Ti = 300 eV) | 3.9 ms (5.1 ms without numexpr) | 13 ms | 28 ms | |
-| Voigt (Ti = 300 eV, Lorentz FWHM 0.05 Å) | 6.1 ms (7.3 ms without numexpr) | 31 ms | 60 ms | 490 ms |
-
-Split against direct, one `line_profile` call (B = 3 T, θ = 60°, 4000-point grid):
-
-| line | Gaussian, Ti = 5 eV | Gaussian + instrument | Voigt, L = 0.05 Å | Voigt, L = 0.5 Å |
-|---|---|---|---|---|
-| He I 5876 | 1.18 → 0.62 ms | 1.55 → 0.71 ms | 1.69 → 1.10 ms | 2.6 → 1.6 ms |
-| C III 4647 | 0.50 → 0.48 ms | 0.47 → 0.52 ms | 1.03 → 0.87 ms | 1.06 → 1.02 ms |
-| D I 3→2 | 1.00 → 0.68 ms | 1.01 → 0.81 ms | 1.83 → 1.46 ms | 3.6 → 2.4 ms |
-| C VI 8→7 | 8.8 → 1.3 ms | 11.9 → 2.1 ms | 8.4 → 1.5 ms | 12.6 → 2.4 ms |
-
-On 200-point grids split is faster for Voigt profiles (by 1.1–3.4×) and about
-100 µs slower for small Gaussian ones, which is why `auto` keeps those on the direct sum.
-
-Gaussian components more than 12 σ from a block of grid points are skipped, so narrow
-lines on wide grids cost less. numexpr is used only for large blocks: for small ones its thread start-up costs
-more than it saves. Exponents far in the tails are clamped at −700, because exp is
-7–17× slower when it underflows. That made narrow lines on wide grids 1.6–2.2× faster
-(C III 4647 at 5 eV: 1.2 → 0.51 ms on 4000 points).
+(multi-threaded exponentials, included in Anaconda) for large blocks when it is
+installed; for small blocks its thread start-up costs more than it saves. Gaussian
+components more than 12 σ from a block of grid points are skipped, so narrow lines on
+wide grids cost less, and exponents far in the tails are clamped at −700, where exp
+would underflow.
 
 ## Examples (`examples/`, outputs in `examples/output/`)
 

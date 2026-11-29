@@ -54,26 +54,7 @@ Speed
 -----
 
 :func:`~zeemanpb.line_profile` uses numexpr (multithreaded exponentials) for large
-blocks when it is installed. For C VI 8→7 (994 components, 4000 points):
-
-.. list-table::
-   :header-rows: 1
-
-   * - profile
-     - split (auto)
-     - direct, numexpr
-     - direct, numpy
-     - per-component scipy Voigt
-   * - Gaussian (Ti = 300 eV)
-     - 3.9 ms (5.1 ms without numexpr)
-     - 13 ms
-     - 28 ms
-     -
-   * - Voigt (Ti = 300 eV, Lorentz FWHM 0.05 Å)
-     - 6.1 ms (7.3 ms without numexpr)
-     - 31 ms
-     - 60 ms
-     - 490 ms
+blocks when it is installed.
 
 Gaussian components more than 12 σ from a block of grid points are skipped, and
-exponents far in the tails are clamped at −700 (underflowing exp is 7–17× slower).
+exponents far in the tails are clamped at −700, where exp would underflow.

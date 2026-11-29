@@ -15,7 +15,7 @@ wavelength, strength and polarization of every component for
   field at any angle to B (:class:`~zeemanpb.StarkLineModel`).
 
 It is built for fast line fitting in magnetic-confinement fusion plasmas: a line
-is prepared once and re-evaluated in tens of microseconds per field.
+is prepared once and then re-evaluated quickly at each new field.
 
 .. code-block:: python
 

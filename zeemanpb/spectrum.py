@@ -158,7 +158,7 @@ def polarization_weight(delta_m, theta_deg: float, polarization="all"):
 
 
 # --------------------------------------------------------------------------
-# air wavelength (Peck & Reeder 1972, the formula and ranges of NIST ASD, as in StarkZee)
+# air wavelength (Peck & Reeder 1972, the formula and ranges of NIST ASD)
 # --------------------------------------------------------------------------
 
 def vacuum_to_air(wavelength_vacuum_A):
@@ -172,7 +172,7 @@ def vacuum_to_air(wavelength_vacuum_A):
        (n - 1)\,10^8 = 8060.51 + \frac{2480990}{132.274 - s^2} + \frac{17455.7}{39.32957 - s^2},
 
     with :math:`s = 10^4/\lambda_{vac}` [µm⁻¹] (E. R. Peck and K. Reeder, J. Opt. Soc. Am.
-    62, 958, 1972). As in NIST ASD (and StarkZee), the vacuum wavelength is returned
+    62, 958, 1972). As in NIST ASD, the vacuum wavelength is returned
     unchanged for wavenumbers ≥ 50 000 cm⁻¹ (λ ≤ 2000 Å) and ≤ 5000 cm⁻¹
     (λ ≥ 20 000 Å); the 2000 Å limit is a convention, not the edge of the fit.
     """
