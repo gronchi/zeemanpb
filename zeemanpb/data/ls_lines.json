@@ -1,0 +1,827 @@
+[
+ {
+  "name": "B II 3451",
+  "transition": "2s 2p 1P - 2p2 1D",
+  "mass_amu": 10.811,
+  "wavelength_A": 3451.3036,
+  "spin": 0,
+  "L_parent": 1,
+  "upper": {"l": 1, "L": 2, "levels": [
+       {"J": 2, "energy_cm": 102362.77}]},
+  "lower": {"l": 0, "L": 1, "levels": [
+       {"J": 1, "energy_cm": 73396.51}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "B II 4940",
+  "transition": "2s(2S)3d 1D - 4f 1F",
+  "mass_amu": 10.811,
+  "wavelength_A": 4940.3653,
+  "spin": 0,
+  "L_parent": 0,
+  "upper": {"l": 3, "L": 3, "levels": [
+       {"J": 3, "energy_cm": 174921.89}]},
+  "lower": {"l": 2, "L": 2, "levels": [
+       {"J": 2, "energy_cm": 154686.12}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Be I 2348",
+  "transition": "2s2 1S - 2s 2p 1P",
+  "mass_amu": 9.0122,
+  "wavelength_A": 2348.6041,
+  "spin": 0,
+  "L_parent": 0,
+  "upper": {"l": 1, "L": 1, "levels": [
+       {"J": 1, "energy_cm": 42565.4502}]},
+  "lower": {"l": 0, "L": 0, "levels": [
+       {"J": 0, "energy_cm": 0.0}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Be I 2494",
+  "transition": "2s 2p 3P - 2s 3d 3D",
+  "mass_amu": 9.0122,
+  "wavelength_A": 2494.6569,
+  "spin": 1,
+  "L_parent": 0,
+  "upper": {"l": 2, "L": 2, "levels": [
+       {"J": 1, "energy_cm": 62053.7385},
+       {"J": 2, "energy_cm": 62053.742},
+       {"J": 3, "energy_cm": 62053.742}]},
+  "lower": {"l": 1, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 21978.31},
+       {"J": 1, "energy_cm": 21978.925},
+       {"J": 2, "energy_cm": 21981.26}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)",
+  "note": "Upper 2s3d 3D: NIST gives one energy for J = 2 and 3 (interval unresolved); the term spread of 0.0035 cm-1 equals the Zeeman scale at about 7.5 mT, so the unresolved interval matters only in millitesla fields."},
+ {
+  "name": "Be I 2650",
+  "transition": "2s 2p 3P - 2p2 3P",
+  "mass_amu": 9.0122,
+  "wavelength_A": 2650.6204,
+  "spin": 1,
+  "L_parent": 1,
+  "upper": {"l": 1, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 59693.6},
+       {"J": 1, "energy_cm": 59694.99},
+       {"J": 2, "energy_cm": 59696.98}]},
+  "lower": {"l": 0, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 21978.31},
+       {"J": 1, "energy_cm": 21978.925},
+       {"J": 2, "energy_cm": 21981.26}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Be II 4360",
+  "transition": "3p 2P - 4d 2D",
+  "mass_amu": 9.0122,
+  "wavelength_A": 4360.8819,
+  "spin": 0.5,
+  "L_parent": 0,
+  "upper": {"l": 2, "L": 2, "levels": [
+       {"J": 1.5, "energy_cm": 119421.2},
+       {"J": 2.5, "energy_cm": 119421.44}]},
+  "lower": {"l": 1, "L": 1, "levels": [
+       {"J": 0.5, "energy_cm": 96495.36},
+       {"J": 1.5, "energy_cm": 96497.288}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Be II 4673",
+  "transition": "1s2 3d 2D - 4f 2F",
+  "mass_amu": 9.0122,
+  "wavelength_A": 4673.3855,
+  "spin": 0.5,
+  "L_parent": 0,
+  "upper": {"l": 3, "L": 3, "levels": [
+       {"J": 2.5, "energy_cm": 119446.59},
+       {"J": 3.5, "energy_cm": 119446.72}]},
+  "lower": {"l": 2, "L": 2, "levels": [
+       {"J": 1.5, "energy_cm": 98054.57},
+       {"J": 2.5, "energy_cm": 98055.1}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Be II 5270",
+  "transition": "3p 2P - 4s 2S",
+  "mass_amu": 9.0122,
+  "wavelength_A": 5270.6274,
+  "spin": 0.5,
+  "L_parent": 0,
+  "upper": {"l": 0, "L": 0, "levels": [
+       {"J": 0.5, "energy_cm": 115464.44}]},
+  "lower": {"l": 1, "L": 1, "levels": [
+       {"J": 0.5, "energy_cm": 96495.36},
+       {"J": 1.5, "energy_cm": 96497.288}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Be III 3720",
+  "transition": "1s 2s 3S - 1s 2p 3P",
+  "mass_amu": 9.0122,
+  "wavelength_A": 3721.5896,
+  "spin": 1,
+  "L_parent": 0,
+  "upper": {"l": 1, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 983383.3},
+       {"J": 1, "energy_cm": 983371.8},
+       {"J": 2, "energy_cm": 983386.6}]},
+  "lower": {"l": 0, "L": 0, "levels": [
+       {"J": 1, "energy_cm": 956518.7}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C I 1158",
+  "transition": "2s2 2p2 3P - 2p 5d 3D",
+  "mass_amu": 12.011,
+  "wavelength_A": 1157.9652,
+  "spin": 1,
+  "L_parent": 1,
+  "upper": {"l": 2, "L": 2, "levels": [
+       {"J": 1, "energy_cm": 86362.54},
+       {"J": 2, "energy_cm": 86389.425},
+       {"J": 3, "energy_cm": 86397.83}]},
+  "lower": {"l": 1, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 0.0},
+       {"J": 1, "energy_cm": 16.416713, "g": 1.5010623},
+       {"J": 2, "energy_cm": 43.4134567, "g": 1.5010469}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C I 1277",
+  "transition": "2s2 2p2 3P - 2p 3d 3D",
+  "mass_amu": 12.011,
+  "wavelength_A": 1277.4625,
+  "spin": 1,
+  "L_parent": 1,
+  "upper": {"l": 2, "L": 2, "levels": [
+       {"J": 1, "energy_cm": 78293.51263},
+       {"J": 2, "energy_cm": 78307.64625},
+       {"J": 3, "energy_cm": 78318.26602}]},
+  "lower": {"l": 1, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 0.0},
+       {"J": 1, "energy_cm": 16.416713, "g": 1.5010623},
+       {"J": 2, "energy_cm": 43.4134567, "g": 1.5010469}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C I 1561",
+  "transition": "2s2 2p2 3P - 2s 2p3 3D",
+  "mass_amu": 12.011,
+  "wavelength_A": 1561.0536,
+  "spin": 1,
+  "L_parent": 1,
+  "upper": {"l": 1, "L": 2, "levels": [
+       {"J": 1, "energy_cm": 64089.899},
+       {"J": 2, "energy_cm": 64090.99351},
+       {"J": 3, "energy_cm": 64086.96961}]},
+  "lower": {"l": 0, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 0.0},
+       {"J": 1, "energy_cm": 16.416713, "g": 1.5010623},
+       {"J": 2, "energy_cm": 43.4134567, "g": 1.5010469}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C I 1657",
+  "transition": "2s2 2p2 3P - 2p 3s 3P",
+  "mass_amu": 12.011,
+  "wavelength_A": 1657.1812,
+  "spin": 1,
+  "L_parent": 1,
+  "upper": {"l": 0, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 60333.4476},
+       {"J": 1, "energy_cm": 60352.6584},
+       {"J": 2, "energy_cm": 60393.1693}]},
+  "lower": {"l": 1, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 0.0},
+       {"J": 1, "energy_cm": 16.416713, "g": 1.5010623},
+       {"J": 2, "energy_cm": 43.4134567, "g": 1.5010469}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C I 2478",
+  "transition": "2p2 1S - 2p 3s 1P",
+  "mass_amu": 12.011,
+  "wavelength_A": 2478.5614,
+  "spin": 0,
+  "L_parent": 1,
+  "upper": {"l": 0, "L": 1, "levels": [
+       {"J": 1, "energy_cm": 61981.83211, "g": 0.97}]},
+  "lower": {"l": 1, "L": 0, "levels": [
+       {"J": 0, "energy_cm": 21648.03}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C I 5883",
+  "transition": "2p (2P) 3p 3S - 7s 3P",
+  "mass_amu": 12.011,
+  "wavelength_A": 5883.0293,
+  "spin": 1,
+  "L_parent": 1,
+  "upper": {"l": 0, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 87711.39},
+       {"J": 1, "energy_cm": 87718.583},
+       {"J": 2, "energy_cm": 87753.763}]},
+  "lower": {"l": 1, "L": 0, "levels": [
+       {"J": 1, "energy_cm": 70743.97227}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C I 9087",
+  "transition": "2p (2P) 3s 3P - 3p 3P",
+  "mass_amu": 12.011,
+  "wavelength_A": 9086.8723,
+  "spin": 1,
+  "L_parent": 1,
+  "upper": {"l": 1, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 71352.54344},
+       {"J": 1, "energy_cm": 71364.93596},
+       {"J": 2, "energy_cm": 71385.40992}]},
+  "lower": {"l": 0, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 60333.4476},
+       {"J": 1, "energy_cm": 60352.6584},
+       {"J": 2, "energy_cm": 60393.1693}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C II 2511",
+  "transition": "2s 2p2 2P - 2p3 2D",
+  "mass_amu": 12.011,
+  "wavelength_A": 2511.0601,
+  "spin": 0.5,
+  "L_parent": 1,
+  "upper": {"l": 1, "L": 2, "levels": [
+       {"J": 1.5, "energy_cm": 150466.7},
+       {"J": 2.5, "energy_cm": 150461.58}]},
+  "lower": {"l": 0, "L": 1, "levels": [
+       {"J": 0.5, "energy_cm": 110624.18},
+       {"J": 1.5, "energy_cm": 110665.59}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C II 2575",
+  "transition": "3d 2D - 6f 2F",
+  "mass_amu": 12.011,
+  "wavelength_A": 2574.819,
+  "spin": 0.5,
+  "L_parent": 0,
+  "upper": {"l": 3, "L": 3, "levels": [
+       {"J": 2.5, "energy_cm": 184376.15},
+       {"J": 3.5, "energy_cm": 184376.19}]},
+  "lower": {"l": 2, "L": 2, "levels": [
+       {"J": 1.5, "energy_cm": 145549.25},
+       {"J": 2.5, "energy_cm": 145550.7}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C II 2747",
+  "transition": "3p 2P - 4d 2D",
+  "mass_amu": 12.011,
+  "wavelength_A": 2747.0083,
+  "spin": 0.5,
+  "L_parent": 0,
+  "upper": {"l": 2, "L": 2, "levels": [
+       {"J": 1.5, "energy_cm": 168124.17},
+       {"J": 2.5, "energy_cm": 168124.37}]},
+  "lower": {"l": 1, "L": 1, "levels": [
+       {"J": 0.5, "energy_cm": 131724.382},
+       {"J": 1.5, "energy_cm": 131735.528}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C II 2836",
+  "transition": "2s 2p2 2S - 2s2 3p 2P",
+  "mass_amu": 12.011,
+  "wavelength_A": 2836.9978,
+  "spin": 0.5,
+  "L_parent": 1,
+  "upper": {"l": 0, "L": 1, "levels": [
+       {"J": 0.5, "energy_cm": 131724.382},
+       {"J": 1.5, "energy_cm": 131735.528}]},
+  "lower": {"l": 1, "L": 0, "levels": [
+       {"J": 0.5, "energy_cm": 96493.646}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C II 2993",
+  "transition": "3d 2D - 5f 2F",
+  "mass_amu": 12.011,
+  "wavelength_A": 2992.5741,
+  "spin": 0.5,
+  "L_parent": 0,
+  "upper": {"l": 3, "L": 3, "levels": [
+       {"J": 2.5, "energy_cm": 178956.38},
+       {"J": 3.5, "energy_cm": 178956.46}]},
+  "lower": {"l": 2, "L": 2, "levels": [
+       {"J": 1.5, "energy_cm": 145549.25},
+       {"J": 2.5, "energy_cm": 145550.7}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C II 4267",
+  "transition": "3d 2D - 4f 2F",
+  "mass_amu": 12.011,
+  "wavelength_A": 4267.1552,
+  "spin": 0.5,
+  "L_parent": 0,
+  "upper": {"l": 3, "L": 3, "levels": [
+       {"J": 2.5, "energy_cm": 168978.24},
+       {"J": 3.5, "energy_cm": 168978.42}]},
+  "lower": {"l": 2, "L": 2, "levels": [
+       {"J": 1.5, "energy_cm": 145549.25},
+       {"J": 2.5, "energy_cm": 145550.7}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C II 5890",
+  "transition": "2s2 3d 2D - 4p 2P",
+  "mass_amu": 12.011,
+  "wavelength_A": 5890.3488,
+  "spin": 0.5,
+  "L_parent": 0,
+  "upper": {"l": 1, "L": 1, "levels": [
+       {"J": 0.5, "energy_cm": 162517.9},
+       {"J": 1.5, "energy_cm": 162524.56}]},
+  "lower": {"l": 2, "L": 2, "levels": [
+       {"J": 1.5, "energy_cm": 145549.25},
+       {"J": 2.5, "energy_cm": 145550.7}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C II 6578",
+  "transition": "2s2 (1S) 3s 2S - 3p 2P",
+  "mass_amu": 12.011,
+  "wavelength_A": 6579.6574,
+  "spin": 0.5,
+  "L_parent": 0,
+  "upper": {"l": 1, "L": 1, "levels": [
+       {"J": 0.5, "energy_cm": 131724.382},
+       {"J": 1.5, "energy_cm": 131735.528}]},
+  "lower": {"l": 0, "L": 0, "levels": [
+       {"J": 0.5, "energy_cm": 116537.648}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C III 2297",
+  "transition": "2s 2p 1P - 2p2 1D",
+  "mass_amu": 12.011,
+  "wavelength_A": 2296.8706,
+  "spin": 0,
+  "L_parent": 1,
+  "upper": {"l": 1, "L": 2, "levels": [
+       {"J": 2, "energy_cm": 145876.13}]},
+  "lower": {"l": 0, "L": 1, "levels": [
+       {"J": 1, "energy_cm": 102352.04}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C III 2982",
+  "transition": "3d 1D - 2p (2P) 3s' 1P",
+  "mass_amu": 12.011,
+  "wavelength_A": 2982.1155,
+  "spin": 0,
+  "L_parent": 0,
+  "upper": {"l": 1, "L": 1, "levels": [
+       {"J": 1, "energy_cm": 310006.32}]},
+  "lower": {"l": 2, "L": 2, "levels": [
+       {"J": 2, "energy_cm": 276482.86}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C III 4056",
+  "transition": "2s 4d 1D - 2s 5f 1F",
+  "mass_amu": 12.011,
+  "wavelength_A": 4056.061,
+  "spin": 0,
+  "L_parent": 0,
+  "upper": {"l": 3, "L": 3, "levels": [
+       {"J": 3, "energy_cm": 348859.99}]},
+  "lower": {"l": 2, "L": 2, "levels": [
+       {"J": 2, "energy_cm": 324212.49}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C III 4121",
+  "transition": "4p 1P - 5d 1D",
+  "mass_amu": 12.011,
+  "wavelength_A": 4121.8446,
+  "spin": 0,
+  "L_parent": 0,
+  "upper": {"l": 2, "L": 2, "levels": [
+       {"J": 2, "energy_cm": 346658.34}]},
+  "lower": {"l": 1, "L": 1, "levels": [
+       {"J": 1, "energy_cm": 322404.2}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C III 4647",
+  "transition": "2s (2S) 3s 3S - 3p 3P",
+  "mass_amu": 12.011,
+  "wavelength_A": 4648.8113,
+  "spin": 1,
+  "L_parent": 0,
+  "upper": {"l": 1, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 259705.55},
+       {"J": 1, "energy_cm": 259711.22},
+       {"J": 2, "energy_cm": 259724.3}]},
+  "lower": {"l": 0, "L": 0, "levels": [
+       {"J": 1, "energy_cm": 238213.0}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C III 5696",
+  "transition": "2s (2S) 3p 1P - 3d 1D",
+  "mass_amu": 12.011,
+  "wavelength_A": 5695.9156,
+  "spin": 0,
+  "L_parent": 0,
+  "upper": {"l": 2, "L": 2, "levels": [
+       {"J": 2, "energy_cm": 276482.86}]},
+  "lower": {"l": 1, "L": 1, "levels": [
+       {"J": 1, "energy_cm": 258931.29}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C IV 2524",
+  "transition": "4d 2D - 5f 2F",
+  "mass_amu": 12.011,
+  "wavelength_A": 2524.4103,
+  "spin": 0.5,
+  "L_parent": 0,
+  "upper": {"l": 3, "L": 3, "levels": [
+       {"J": 2.5, "energy_cm": 449939.23},
+       {"J": 3.5, "energy_cm": 449940.23}]},
+  "lower": {"l": 2, "L": 2, "levels": [
+       {"J": 1.5, "energy_cm": 410336.1},
+       {"J": 2.5, "energy_cm": 410340.1}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27); upper 5f 2F interval: hydrogenic estimate",
+  "note": "Upper 5f 2F: NIST gives one energy (449939.8 cm-1) for J = 5/2 and 7/2. The 1.0 cm-1 interval is the leading Dirac estimate for an outer electron seen by the +4 charge of the 1s2 core (0.9973 cm-1; the same estimate gives 3.90 cm-1 for the 4d 2D term, measured 4.0 cm-1). Taking the NIST energy as the centre of gravity of the pair is a modelling assumption."},
+ {
+  "name": "C IV 5805",
+  "transition": "1s2 (1S) 3s 2S - 3p 2P",
+  "mass_amu": 12.011,
+  "wavelength_A": 5804.8652,
+  "spin": 0.5,
+  "L_parent": 0,
+  "upper": {"l": 1, "L": 1, "levels": [
+       {"J": 0.5, "energy_cm": 320050.1},
+       {"J": 1.5, "energy_cm": 320081.7}]},
+  "lower": {"l": 0, "L": 0, "levels": [
+       {"J": 0.5, "energy_cm": 302849.0}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "C V 2270",
+  "transition": "1s 2s 3S - 1s 2p 3P",
+  "mass_amu": 12.011,
+  "wavelength_A": 2273.9368,
+  "spin": 1,
+  "L_parent": 0,
+  "upper": {"l": 1, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 2455191.5845},
+       {"J": 1, "energy_cm": 2455179.0754},
+       {"J": 2, "energy_cm": 2455314.8725}]},
+  "lower": {"l": 0, "L": 0, "levels": [
+       {"J": 1, "energy_cm": 2411292.798}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Ca I 4227",
+  "transition": "3p6 4s2 1S - 4s 4p 1P",
+  "mass_amu": 40.078,
+  "wavelength_A": 4226.7276,
+  "spin": 0,
+  "L_parent": 0,
+  "upper": {"l": 1, "L": 1, "levels": [
+       {"J": 1, "energy_cm": 23652.304}]},
+  "lower": {"l": 0, "L": 0, "levels": [
+       {"J": 0, "energy_cm": 0.0}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Ca I 4445",
+  "transition": "4s 4p 3P - 4s 4d 3D",
+  "mass_amu": 40.078,
+  "wavelength_A": 4445.0739,
+  "spin": 1,
+  "L_parent": 0,
+  "upper": {"l": 2, "L": 2, "levels": [
+       {"J": 1, "energy_cm": 37748.197},
+       {"J": 2, "energy_cm": 37751.867},
+       {"J": 3, "energy_cm": 37757.449}]},
+  "lower": {"l": 1, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 15157.901},
+       {"J": 1, "energy_cm": 15210.063},
+       {"J": 2, "energy_cm": 15315.943}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Ca II 3173",
+  "transition": "3p6 4p 2P - 4d 2D",
+  "mass_amu": 40.078,
+  "wavelength_A": 3172.64,
+  "spin": 0.5,
+  "L_parent": 0,
+  "upper": {"l": 2, "L": 2, "levels": [
+       {"J": 1.5, "energy_cm": 56839.25},
+       {"J": 2.5, "energy_cm": 56858.46}]},
+  "lower": {"l": 1, "L": 1, "levels": [
+       {"J": 0.5, "energy_cm": 25191.51},
+       {"J": 1.5, "energy_cm": 25414.4}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "(4)He I 4471",
+  "transition": "1s 2p 3P - 4d 3D",
+  "mass_amu": 4.0026,
+  "wavelength_A": 4471.5022,
+  "spin": 1,
+  "L_parent": 0,
+  "upper": {"l": 2, "L": 2, "levels": [
+       {"J": 1, "energy_cm": 191444.49804915},
+       {"J": 2, "energy_cm": 191444.47952984},
+       {"J": 3, "energy_cm": 191444.47832914}]},
+  "lower": {"l": 1, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 169087.82825101},
+       {"J": 1, "energy_cm": 169086.84033581},
+       {"J": 2, "energy_cm": 169086.76391031}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "(4)He I 4713",
+  "transition": "1s 2p 3P - 4s 3S",
+  "mass_amu": 4.0026,
+  "wavelength_A": 4713.1711,
+  "spin": 1,
+  "L_parent": 0,
+  "upper": {"l": 0, "L": 0, "levels": [
+       {"J": 1, "energy_cm": 190298.110654}]},
+  "lower": {"l": 1, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 169087.82825101},
+       {"J": 1, "energy_cm": 169086.84033581},
+       {"J": 2, "energy_cm": 169086.76391031}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "(4)He I 5876",
+  "transition": "1s (2S) 2p 3P - 3d 3D",
+  "mass_amu": 4.0026,
+  "wavelength_A": 5875.661,
+  "spin": 1,
+  "L_parent": 0,
+  "upper": {"l": 2, "L": 2, "levels": [
+       {"J": 1, "energy_cm": 186101.59029341},
+       {"J": 2, "energy_cm": 186101.54609533},
+       {"J": 3, "energy_cm": 186101.54358476}]},
+  "lower": {"l": 1, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 169087.82825101},
+       {"J": 1, "energy_cm": 169086.84033581},
+       {"J": 2, "energy_cm": 169086.76391031}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "He I 6678",
+  "transition": "1s 2p 1P - 1s 3d 1D",
+  "mass_amu": 4.0026,
+  "wavelength_A": 6678.1517,
+  "spin": 0,
+  "L_parent": 0,
+  "upper": {"l": 2, "L": 2, "levels": [
+       {"J": 2, "energy_cm": 186104.9640951}]},
+  "lower": {"l": 1, "L": 1, "levels": [
+       {"J": 1, "energy_cm": 171134.894441}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "(4)He I 7065",
+  "transition": "1s 2p 3P - 3s 3S",
+  "mass_amu": 4.0026,
+  "wavelength_A": 7065.2489,
+  "spin": 1,
+  "L_parent": 0,
+  "upper": {"l": 0, "L": 0, "levels": [
+       {"J": 1, "energy_cm": 183236.789095}]},
+  "lower": {"l": 1, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 169087.82825101},
+       {"J": 1, "energy_cm": 169086.84033581},
+       {"J": 2, "energy_cm": 169086.76391031}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "He I 7281",
+  "transition": "1s 2p 1P - 1s 3s 1S",
+  "mass_amu": 4.0026,
+  "wavelength_A": 7281.3508,
+  "spin": 0,
+  "L_parent": 0,
+  "upper": {"l": 0, "L": 0, "levels": [
+       {"J": 0, "energy_cm": 184864.826715}]},
+  "lower": {"l": 1, "L": 1, "levels": [
+       {"J": 1, "energy_cm": 171134.894441}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Kr I 1165",
+  "transition": "4p6 1S0 - 4p5 (2P) 5s' [1/2]1",
+  "mass_amu": 83.8,
+  "wavelength_A": 1164.8671,
+  "spin": 0,
+  "L_parent": 1,
+  "upper": {"l": 0, "L": 1, "levels": [
+       {"J": 1, "energy_cm": 85846.7046, "g": 1.259}]},
+  "lower": {"l": 1, "L": 0, "levels": [
+       {"J": 0, "energy_cm": 0.0}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)",
+  "note": "jK-coupled levels: g_J measured (not listed in NIST ASD). Each level is treated alone, without field mixing with the rest of its configuration (nearest Delta J = 1 level 655 cm-1 away); the neglected second-order shifts are <= 0.1 mA at 5 T (scaling as B^2)."},
+ {
+  "name": "Kr I 1236",
+  "transition": "4p6 1S0 - 4p5 (2P) 5s [3/2]1",
+  "mass_amu": 83.8,
+  "wavelength_A": 1235.8378,
+  "spin": 0,
+  "L_parent": 1,
+  "upper": {"l": 0, "L": 1, "levels": [
+       {"J": 1, "energy_cm": 80916.768, "g": 1.242}]},
+  "lower": {"l": 1, "L": 0, "levels": [
+       {"J": 0, "energy_cm": 0.0}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)",
+  "note": "jK-coupled levels: g_J measured (not listed in NIST ASD). Each level is treated alone, without field mixing with the rest of its configuration (nearest Delta J = 1 level 945 cm-1 away); the neglected second-order shifts are <= 0.1 mA at 5 T (scaling as B^2)."},
+ {
+  "name": "Kr I 7587",
+  "transition": "4p5 (2P) 5s [3/2]1 - 5p [1/2]0",
+  "mass_amu": 83.8,
+  "wavelength_A": 7587.4134,
+  "spin": 0,
+  "L_parent": 1,
+  "upper": {"l": 1, "L": 0, "levels": [
+       {"J": 0, "energy_cm": 94092.8626}]},
+  "lower": {"l": 0, "L": 1, "levels": [
+       {"J": 1, "energy_cm": 80916.768, "g": 1.242}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)",
+  "note": "jK-coupled levels: g_J measured (not listed in NIST ASD). Each level is treated alone, without field mixing with the rest of its configuration (nearest Delta J = 1 level 945 cm-1 away); the neglected second-order shifts are <= 6 mA at 5 T (scaling as B^2)."},
+ {
+  "name": "Kr I 7685",
+  "transition": "4p5 (2P) 5s' [1/2]1 - 5p' [1/2]0",
+  "mass_amu": 83.8,
+  "wavelength_A": 7685.2458,
+  "spin": 0,
+  "L_parent": 1,
+  "upper": {"l": 1, "L": 0, "levels": [
+       {"J": 0, "energy_cm": 98855.0698}]},
+  "lower": {"l": 0, "L": 1, "levels": [
+       {"J": 1, "energy_cm": 85846.7046, "g": 1.259}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)",
+  "note": "jK-coupled levels: g_J measured (not listed in NIST ASD). Each level is treated alone, without field mixing with the rest of its configuration (nearest Delta J = 1 level 655 cm-1 away); the neglected second-order shifts are <= 8 mA at 5 T (scaling as B^2)."},
+ {
+  "name": "Mg II 2796",
+  "transition": "2p6 3p 2P - 3d 2D",
+  "mass_amu": 24.305,
+  "wavelength_A": 2795.5863,
+  "spin": 0.5,
+  "L_parent": 0,
+  "upper": {"l": 2, "L": 2, "levels": [
+       {"J": 1.5, "energy_cm": 71491.06},
+       {"J": 2.5, "energy_cm": 71490.19}]},
+  "lower": {"l": 1, "L": 1, "levels": [
+       {"J": 0.5, "energy_cm": 35669.31},
+       {"J": 1.5, "energy_cm": 35760.88}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Mg II 2798",
+  "transition": "2p6 3s 2S - 3p 2P",
+  "mass_amu": 24.305,
+  "wavelength_A": 2797.9199,
+  "spin": 0.5,
+  "L_parent": 0,
+  "upper": {"l": 1, "L": 1, "levels": [
+       {"J": 0.5, "energy_cm": 35669.31},
+       {"J": 1.5, "energy_cm": 35760.88}]},
+  "lower": {"l": 0, "L": 0, "levels": [
+       {"J": 0.5, "energy_cm": 0.0}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Na I 3303",
+  "transition": "2p6 3s 2S - 4p 2P",
+  "mass_amu": 22.9898,
+  "wavelength_A": 3302.5719,
+  "spin": 0.5,
+  "L_parent": 0,
+  "upper": {"l": 1, "L": 1, "levels": [
+       {"J": 0.5, "energy_cm": 30266.99},
+       {"J": 1.5, "energy_cm": 30272.58}]},
+  "lower": {"l": 0, "L": 0, "levels": [
+       {"J": 0.5, "energy_cm": 0.0}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Na I 5152",
+  "transition": "2p6 3p 2P - 6s 2S",
+  "mass_amu": 22.9898,
+  "wavelength_A": 5151.881,
+  "spin": 0.5,
+  "L_parent": 0,
+  "upper": {"l": 0, "L": 0, "levels": [
+       {"J": 0.5, "energy_cm": 36372.618}]},
+  "lower": {"l": 1, "L": 1, "levels": [
+       {"J": 0.5, "energy_cm": 16956.17025},
+       {"J": 1.5, "energy_cm": 16973.36619}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Na I 5892",
+  "transition": "2p6 3s 2S - 3p 2P",
+  "mass_amu": 22.9898,
+  "wavelength_A": 5891.942,
+  "spin": 0.5,
+  "L_parent": 0,
+  "upper": {"l": 1, "L": 1, "levels": [
+       {"J": 0.5, "energy_cm": 16956.17025},
+       {"J": 1.5, "energy_cm": 16973.36619}]},
+  "lower": {"l": 0, "L": 0, "levels": [
+       {"J": 0.5, "energy_cm": 0.0}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Ne I 5852",
+  "transition": "2p5 (2P) 3s' [1/2]1 - 3p' [1/2]0",
+  "mass_amu": 20.1797,
+  "wavelength_A": 5852.4879,
+  "spin": 0,
+  "L_parent": 1,
+  "upper": {"l": 1, "L": 0, "levels": [
+       {"J": 0, "energy_cm": 152970.7328}]},
+  "lower": {"l": 0, "L": 1, "levels": [
+       {"J": 1, "energy_cm": 135888.7173, "g": 1.034}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)",
+  "note": "jK-coupled levels: g_J measured (not listed in NIST ASD). Each level is treated alone, without field mixing with the rest of its configuration (nearest Delta J = 1 level 1070 cm-1 away); the neglected second-order shifts are <= 3 mA at 5 T (scaling as B^2)."},
+ {
+  "name": "Ne III 2592",
+  "transition": "2p3 3s 5S - 2p3 3p 5P",
+  "mass_amu": 20.1797,
+  "wavelength_A": 2592.3136,
+  "spin": 2,
+  "L_parent": 0,
+  "upper": {"l": 1, "L": 1, "levels": [
+       {"J": 1, "energy_cm": 348395.524},
+       {"J": 2, "energy_cm": 348426.628},
+       {"J": 3, "energy_cm": 348479.578}]},
+  "lower": {"l": 0, "L": 0, "levels": [
+       {"J": 2, "energy_cm": 309881.041}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Ne III 2612",
+  "transition": "2p3 (2D) 3s' 3D - (2D) 3p' 3F",
+  "mass_amu": 20.1797,
+  "wavelength_A": 2612.4052,
+  "spin": 1,
+  "L_parent": 2,
+  "upper": {"l": 1, "L": 3, "levels": [
+       {"J": 2, "energy_cm": 391400.239},
+       {"J": 3, "energy_cm": 391415.686},
+       {"J": 4, "energy_cm": 391436.251}]},
+  "lower": {"l": 0, "L": 2, "levels": [
+       {"J": 1, "energy_cm": 353183.152},
+       {"J": 2, "energy_cm": 353163.013},
+       {"J": 3, "energy_cm": 353133.605}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "O I 7773",
+  "transition": "2p3 (4S) 3s 5S - 3p 5P",
+  "mass_amu": 15.9994,
+  "wavelength_A": 7773.3733,
+  "spin": 2,
+  "L_parent": 0,
+  "upper": {"l": 1, "L": 1, "levels": [
+       {"J": 1, "energy_cm": 86625.757},
+       {"J": 2, "energy_cm": 86627.778},
+       {"J": 3, "energy_cm": 86631.454}]},
+  "lower": {"l": 0, "L": 0, "levels": [
+       {"J": 2, "energy_cm": 73768.2}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Si I 2516",
+  "transition": "3s2 3p2 3P - 3s2 3p (2P) 4s 3P",
+  "mass_amu": 28.0855,
+  "wavelength_A": 2517.5002,
+  "spin": 1,
+  "L_parent": 1,
+  "upper": {"l": 0, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 39683.163},
+       {"J": 1, "energy_cm": 39760.285},
+       {"J": 2, "energy_cm": 39955.053}]},
+  "lower": {"l": 1, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 0.0},
+       {"J": 1, "energy_cm": 77.115},
+       {"J": 2, "energy_cm": 223.157}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Si II 6355",
+  "transition": "3s2 (1S) 4s 2S - 4p 2P",
+  "mass_amu": 28.0855,
+  "wavelength_A": 6355.1963,
+  "spin": 0.5,
+  "L_parent": 0,
+  "upper": {"l": 1, "L": 1, "levels": [
+       {"J": 0.5, "energy_cm": 81191.34},
+       {"J": 1.5, "energy_cm": 81251.32}]},
+  "lower": {"l": 0, "L": 0, "levels": [
+       {"J": 0.5, "energy_cm": 65500.47}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Si III 4560",
+  "transition": "3s (2S) 4s 3S - 4p 3P",
+  "mass_amu": 28.0855,
+  "wavelength_A": 4560.154,
+  "spin": 1,
+  "L_parent": 0,
+  "upper": {"l": 1, "L": 1, "levels": [
+       {"J": 0, "energy_cm": 175230.01},
+       {"J": 1, "energy_cm": 175263.1},
+       {"J": 2, "energy_cm": 175336.26}]},
+  "lower": {"l": 0, "L": 0, "levels": [
+       {"J": 1, "energy_cm": 153377.05}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Si III 5740",
+  "transition": "3s (2S) 4s 1S - 4p 1P",
+  "mass_amu": 28.0855,
+  "wavelength_A": 5739.7336,
+  "spin": 0,
+  "L_parent": 0,
+  "upper": {"l": 1, "L": 1, "levels": [
+       {"J": 1, "energy_cm": 176487.19}]},
+  "lower": {"l": 0, "L": 0, "levels": [
+       {"J": 0, "energy_cm": 159069.61}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"},
+ {
+  "name": "Si IV 4098",
+  "transition": "2p6 (1S) 4s 2S - 4p 2P",
+  "mass_amu": 28.0855,
+  "wavelength_A": 4097.9425,
+  "spin": 0.5,
+  "L_parent": 0,
+  "upper": {"l": 1, "L": 1, "levels": [
+       {"J": 0.5, "energy_cm": 218266.86},
+       {"J": 1.5, "energy_cm": 218428.67}]},
+  "lower": {"l": 0, "L": 0, "levels": [
+       {"J": 0.5, "energy_cm": 193978.89}]},
+  "source": "NIST ASD energy levels (retrieved 2026-11-27)"}
+]

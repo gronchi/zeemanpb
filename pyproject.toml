@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77", "setuptools-scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zeemanpb"
+dynamic = ["version"]
+description = "Zeeman / Paschen-Back line components and broadened line profiles for LS multiplets and hydrogen-like ions"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "G. Ronchi" }]
+keywords = ["Zeeman", "Paschen-Back", "Stark", "spectral lines", "plasma spectroscopy", "line profile"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.6"]
+fast = ["numexpr"]
+wigner = ["pywigxjpf"]
+test = ["pytest>=7"]
+docs = ["sphinx>=7.0", "sphinx-rtd-theme>=2.0"]
+
+[tool.setuptools]
+packages = ["zeemanpb"]
+
+[tool.setuptools.package-data]
+zeemanpb = ["data/*.json"]
+
+[tool.setuptools_scm]
+# the version comes from git tags (e.g. v0.1.0); outside a git checkout (or before
+# the first tag) the fallback is used
+version_file = "zeemanpb/_version.py"
+fallback_version = "0.0.0"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

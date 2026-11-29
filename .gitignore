@@ -1,0 +1,77 @@
+# ---------------------------------------------------------------- Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# packaging
+zeemanpb/_version.py
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+wheels/
+pip-wheel-metadata/
+
+# virtual environments
+.venv/
+venv/
+env/
+.conda/
+
+# tests, coverage, type checkers, linters
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# notebooks
+.ipynb_checkpoints/
+
+# Sphinx output (docs/build is covered by build/ above)
+docs/_build/
+
+# ---------------------------------------------------------------- LaTeX
+# (docs/manual.pdf is kept; docs/build_manual.py compiles in a temporary directory)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.vrb
+*.xdv
+*-blx.bib
+*.dvi
+_minted*/
+
+# ---------------------------------------------------------------- editors and OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------- local only
+# comparisons with ADAS603 (needs the ADAS sources; not distributed)
+validation/
