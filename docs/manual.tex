@@ -101,48 +101,55 @@ transition. The solver finds their energies and eigenstates in the applied
 field, calculates the wavelength and strength of each component, and applies
 the viewing geometry. Broadening these components gives the observed profile.
 
-\subsection{Inspect components and calculate a profile}
+\subsection{Calculate a profile}
 \begin{lstlisting}
 import numpy as np
 import zeemanpb as zpb
 
-he = zpb.ls_line("He I 5876")
-components = he.components(B=3.0)
-print(components.sorted().table(theta_deg=90))
-
+he = zpb.LineModel("He I 5876")
 wavelength = np.linspace(5874.0, 5878.0, 3000)
-intensity = zpb.line_profile(
-    components, wavelength, Ti_eV=2.0, theta_deg=90,
-    instrument_fwhm_A=0.02,
-)
-\end{lstlisting}
-The component table includes magnetic quantum numbers and basis labels.
-Component wavelengths in \(\angstrom\) are available as
-\code{wavelength_air_A} and \code{wavelength_vacuum_A}.
-Use \code{wavenumber_cm} for the transition wavenumber in \(\mathrm{cm}^{-1}\).
-The profile defaults to the air-wavelength convention in
-Section~\ref{sec:geometry}. Supply \code{air=False} for a vacuum grid.
+intensity = he.spectrum(wavelength, B=3.0, Ti_eV=2.0,
+                        instrument_fwhm_A=0.02)
 
-\subsection{Repeated evaluation for fitting}
-\begin{lstlisting}
-model = zpb.LineModel(he)
-sticks = model.discrete_spectrum(B=3.0, theta_deg=90)
-profile = model.spectrum(
-    wavelength, B=3.0, Ti_eV=2.0, theta_deg=90,
-    instrument_fwhm_A=0.02,
-)
-
-cvi = zpb.hydrogen_like("C VI").transition(8, 7)
-carbon = zpb.LineModel(cvi)
+cvi = zpb.LineModel(zpb.hydrogen_like("C VI").transition(8, 7))
 grid = np.linspace(5285.0, 5296.0, 4000)
-profile_cvi = carbon.spectrum(grid, B=2.5, Ti_eV=300, theta_deg=90)
+profile_cvi = cvi.spectrum(grid, B=2.5, Ti_eV=300)
+components = cvi.components(B=2.5)   # pi and sigma components
 \end{lstlisting}
-For a fit, construct the model once and reuse it as the parameters change.
-The discrete spectrum retains the same component order and includes components
-whose strength vanishes at a particular field. The model caches the most
-recent field solution, so changing only the viewing geometry or the broadening
-requires no further diagonalization. An external fit can scale the resulting
-profile and add a baseline.
+A model is constructed once and then evaluated at any field. By default the
+line of sight is perpendicular to the field (\code{theta_deg=90}), all
+polarizations are included, there is no Doppler shift, and the grid is in air
+wavelengths (Section~\ref{sec:geometry}; supply \code{air=False} for a vacuum
+grid). At least one width is required: \code{Ti_eV}, \code{instrument_fwhm_A}
+or \code{lorentz_fwhm_A}. The profile is area-normalized.
+
+The components themselves are needed only to inspect or plot them, for
+example the \(\pi\) and \(\sigma^\pm\) components of C~VI. They carry the
+wavelengths in \(\angstrom\) (\code{wavelength_air_A} and
+\code{wavelength_vacuum_A}), the wavenumber in \(\mathrm{cm}^{-1}\)
+(\code{wavenumber_cm}), the strengths and \code{delta_m}. The transition's own
+\code{components(B)}, for example \code{zpb.ls_line("He I 5876").components(3.0)},
+adds the magnetic quantum numbers and the basis labels, and
+\code{sorted().table()} prints them.
+
+\subsection{Fitting}
+\begin{lstlisting}
+from scipy.optimize import least_squares
+
+def residual(p):                  # data: measured spectrum on wavelength
+    B, Ti, area, background = p
+    model = he.spectrum(wavelength, B=B, Ti_eV=Ti,
+                        instrument_fwhm_A=0.02)
+    return area * model + background - data
+
+fit = least_squares(residual, x0=[3.0, 2.0, 1.0, 0.0])
+\end{lstlisting}
+Construct the model once and reuse it as the parameters change. The model
+keeps the same component order at every field and includes components whose
+strength vanishes at a particular field, which keeps residuals and Jacobians
+smooth. It caches the most recent field solution, so changing only the viewing
+geometry or the broadening requires no further diagonalization.
+\code{discrete_spectrum(B)} gives the unbroadened components in the same order.
 
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule

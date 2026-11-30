@@ -22,11 +22,9 @@ is prepared once and then re-evaluated quickly at each new field.
     import numpy as np
     import zeemanpb as zpb
 
-    he = zpb.ls_line("He I 5876")
-    components = he.components(B=3.0)                 # Paschen-Back components at 3 T
+    he = zpb.LineModel("He I 5876")
     wavelength_A = np.linspace(5874.0, 5878.0, 3000)
-    intensity = zpb.line_profile(components, wavelength_A, Ti_eV=2.0, theta_deg=90,
-                                 instrument_fwhm_A=0.02)
+    intensity = he.spectrum(wavelength_A, B=3.0, Ti_eV=2.0, instrument_fwhm_A=0.02)
 
 The :download:`theory and user manual (PDF) <../manual.pdf>` covers the same
 material in one document; rebuild it with ``python docs/build_manual.py``.
