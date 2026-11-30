@@ -128,8 +128,8 @@ format of the package file.
 (components that vanish at a given B stay, with zero strength), which keeps residuals
 and Jacobians smooth. It caches the last field's solution, so changing only Ti, the
 shift, the angle or the polarization costs no new diagonalization.
-`discrete_spectrum(B)` gives the unbroadened components (`wavenumber_cm`, observed
-`strength`, `delta_m`).
+To inspect them, `discrete_spectrum(B)` gives the unbroadened components in that order
+(`wavenumber_cm`, observed `strength`, `delta_m`).
 
 ```python
 from scipy.optimize import least_squares
