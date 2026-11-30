@@ -225,7 +225,6 @@ would underflow.
 | `example_HeI_CVI.py` | He I and C VI profiles in high fields |
 | `example_HeI6678_12p5T.py` | He I 6678 at 12.5 T, Ti = 0.2, 1, 5 eV |
 | `example_DT_Balmer_alpha.py` | D and T Balmer α, 12.5 T and 0 T |
-| `resolution_requirements.py` | instrument FWHM needed to resolve the isotopes |
 
 ## Limitations
 

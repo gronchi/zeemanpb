@@ -50,12 +50,3 @@ isotope shift comes from the reduced-mass Rydberg constant.
 
 .. figure:: ../../examples/output/DT_Balmer_alpha_12p5T.png
    :width: 90%
-
-Resolution requirements
------------------------
-
-``resolution_requirements.py``: the largest Gaussian instrument FWHM that still resolves
-selected features (a 20 % dip between them) as a function of Ti.
-
-.. figure:: ../../examples/output/resolution_vs_Ti.png
-   :width: 90%
