@@ -8,13 +8,13 @@ need the ``plot`` extra; run them from the repository root, e.g.
 Quick start
 -----------
 
-``example_usage.py``: the code of :doc:`quickstart`, He I 5876 at 3 T and C VI 8→7 at
-2.5 T.
+``example_usage.py``: the first example of the README, He I 5876 at 3 T and C VI 8→7
+at 2.5 T.
 
 .. figure:: ../../examples/output/usage.png
    :width: 90%
 
-   Components (π, σ⁺, σ⁻) and profiles.
+   Profiles, with the π, σ⁺ and σ⁻ components of C VI.
 
 He I and C VI in high fields
 ----------------------------
