@@ -73,5 +73,5 @@ Thumbs.db
 desktop.ini
 
 # ---------------------------------------------------------------- local only
-# comparisons with ADAS603 (needs the ADAS sources; not distributed)
+# local validation runs (not distributed)
 validation/

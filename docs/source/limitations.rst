@@ -24,8 +24,3 @@ Limitations
 ``docs/missing_physics.md`` lists each missing effect with the conditions where it
 matters, its size in magnetic-confinement fusion plasmas, the work to add it and its
 estimated speed cost.
-
-ADAS603/xPaschen, the historical reference of the project, differs where the C code
-approximates: zeemanpb uses the exact factor :math:`g_s - g_L` for the coupling of the J
-levels of a term (the C code uses 1, a shift of up to about 3 mÅ at intermediate
-fields) and exact LS :math:`g_J` values.

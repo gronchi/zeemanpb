@@ -56,8 +56,8 @@ evaluation at a new B. "Work" is the development effort including tests:
 **Physics.** H_dia = e²B²/(8 m_e)·r² sin²θ = k·B²·r² sin²θ, with
 k = 4.97·10⁻⁷ cm⁻¹ per T² per a0², and for hydrogen-like states
 ⟨r²⟩ = n²(5n² + 1 − 3l(l+1))/(2Z²) a0². The operator has rank 0 and rank 2 in L. It
-conserves M_L, M_S and so M_J, and couples l with l and l ± 2. Isler's code and the
-xPaschen C code leave it out too.
+conserves M_L, M_S and so M_J, and couples l with l and l ± 2. Isler's code leaves it
+out too.
 
 **When it matters.** It grows as B²·n⁴/Z², so low-Z, high-n lines at high field are
 affected most. Line shifts (upper minus lower, averaged over M):

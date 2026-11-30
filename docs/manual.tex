@@ -92,7 +92,6 @@ depends on the transition.
 The package treats LS-coupled multiplets and hydrogen-like lines, including
 those of the hydrogen isotopes. For hydrogen-like lines, the calculation can
 also include a static electric field at any angle to the magnetic field.
-ADAS603/xPaschen provides a historical reference for the magnetic calculations.
 
 \section{Calculation workflow and package map}
 From the source directory, run \code{python -m pip install .} to install the
@@ -488,28 +487,6 @@ They also compare the Stark solver at zero electric field with the magnetic
 solver. For broadened spectra, \code{tests/test_split.py} compares the split
 method with direct evaluation over a range of profiles, grids, and component
 widths. Its tolerance is \(5\times10^{-11}\) of the reference peak.
-
-The Python ADAS603 comparison uses the same input levels and hydrogenic
-field-free energies on both sides to test magnetic mixing and dipole
-strengths. The production solver uses \(g_s-g_L\) for the off-diagonal
-magnetic coupling, whereas ADAS603 approximates this coefficient by one.
-In the intermediate-field examples, this choice shifts some component
-wavelengths by up to about \(3\,\mathrm{m\angstrom}\).
-
-The compiled C comparison also reflects differences in the atomic catalogs
-and air-wavelength conventions. With the earlier catalog, all 148 finite
-cases met the tolerances of \(10^{-4}\,\angstrom\) in wavelength and
-\(10^{-5}\) of the peak component strength. In the subsequent run with NIST
-level energies, 78 of 148 finite cases exceeded at least one tolerance.
-The largest wavelength difference in that run was \(0.092\,\angstrom\)
-for Be II 4673.
-
-That NIST run preceded the introduction of the estimated C IV \(5f\,{}^2F\)
-interval. The revised interval brought the component strengths into closer
-agreement. Both C IV cases still exceeded the wavelength tolerance, so this
-revision alone leaves the count at 78. The tolerances quantify agreement
-between calculations. Assessing physical accuracy requires an independent
-spectroscopic reference.
 
 \section{Physical and modeling limitations}
 \label{sec:limitations}
