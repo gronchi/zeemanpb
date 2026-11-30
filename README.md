@@ -6,7 +6,7 @@ weak-field normal and anomalous Zeeman splitting, intermediate-field mixing,
 and the Paschen–Back regime. The package calculates component wavelengths,
 strengths and polarization for:
 
-* LS multiplets of many-electron atoms and ions, such as **He I** (60 lines in `zeemanpb/data/ls_lines.json`; add your own, see *Line data*);
+* LS multiplets of many-electron atoms and ions;
 * hydrogen-like ions of any element (validated for **H I, D I, T I, He II, C VI, Ne X**),
   named as `"Ar XVIII"` or `"Ar17+"`.
 
@@ -15,9 +15,8 @@ at an arbitrary angle to the magnetic field.
 
 The [documentation](https://gronchi.github.io/zeemanpb/) covers the physics, the line
 data, the observation geometry and polarization, the profiles, fitting, the tests and the
-API. The [theory and user manual (PDF)](docs/manual.pdf) covers the same material in one
-document; rebuild it with `python docs/build_manual.py` (needs `pdflatex`), and the HTML
-pages with `sphinx-build -M html docs/source docs/build` (needs the `docs` extra).
+API. The [theory and user manual](docs/manual.pdf) covers the same material in one
+document.
 
 ## Installation
 
@@ -52,28 +51,31 @@ c6 = cvi.components(B=2.5)          # wavelength_air_A, strength, delta_m (0: π
 cvi_cx = zpb.LineModel(zpb.hydrogen_like("C VI").transition(8, 7, l_population={5: 2.0, 6: 1.5}))
 ```
 
-A model is built once and then evaluated at any B, so the same call goes straight into a
-fit. The defaults are θ = 90° (line of sight perpendicular to B), all polarizations, no
-Doppler shift and air wavelengths; at least one width (`Ti_eV`, `instrument_fwhm_A` or
-`lorentz_fwhm_A`) is needed. The profile is area-normalized: fit an amplitude.
+Build the model once and reuse it across the field range of your fit. By default,
+the line of sight is perpendicular to B (θ = 90°), both polarizations are summed,
+the bulk velocity is zero, and wavelengths follow the standard-air convention.
+For a broadened profile, supply a positive `Ti_eV`, `instrument_fwhm_A` or
+`lorentz_fwhm_A`. Each component's area equals its viewing-weighted strength.
+Use `normalize=True` for a total profile with unit area on the sampled grid.
 
 ![He I 5876 at 3 T and C VI 8→7 at 2.5 T: components and profiles](examples/output/usage.png)
 
-The profiles of this code, with the π, σ⁺ and σ⁻ components of C VI
-(`examples/example_usage.py`).
-
 ### Line data
 
-The LS multiplets are in `zeemanpb/data/ls_lines.json`. Their level energies are those of
-NIST ASD (retrieved 2026-11-27; `"source"` of each entry). g_J is given only where it is
-measured: the jK-coupled Kr I and Ne I levels, the C I ground term and C I 2p3s ¹P₁
-(NIST); other levels use the exact LS value (g_s = 2.00232, g_L = 1 − m_e/M). The Kr I and
-Ne I levels are treated as isolated levels with their measured g: field mixing with the
-other levels of their configuration (≥ 650 cm⁻¹ away) is neglected, which shifts components
-by at most 0.1 mÅ (Kr I 1165, 1236) to 8 mÅ (Kr I 7685) at 5 T, scaling as B² (each
-entry's `note`). To add a line, add an entry
-to that file. Alternatively, keep your own file or pass a dict directly; both use the
-same format:
+The bundled LS multiplets are in `zeemanpb/data/ls_lines.json`. Each entry's
+`source` field gives the origin of its level energies and the NIST ASD retrieval
+date where applicable. For C IV 2524, the `note` explains the estimated
+fine-structure splitting used for the unresolved upper term.
+
+The catalogue supplies measured Landé factors for the jK-coupled Kr I and Ne I
+levels, the C I ground term, and C I 2p3s ¹P₁. For other levels the solver
+calculates the LS factor using g_s ≈ 2.00232 and g_L = 1 − m_e/M. It treats
+the jK-coupled levels as isolated. At 5 T, the estimated upper bound on the
+shift from omitted level mixing is 0.1 mÅ for Kr I 1165 and 1236, and 8 mÅ
+for Kr I 7685. These second-order estimates scale as B².
+
+To add a line, use the same entry format in the bundled file, a separate JSON
+catalogue, or a Python dictionary.
 
 ```python
 line = {
@@ -124,10 +126,10 @@ format of the package file.
 
 ### Fitting
 
-`LineModel` keeps its components in the same length and order at every field
-(components that vanish at a given B stay, with zero strength), which keeps residuals
-and Jacobians smooth. It caches the last field's solution, so changing only Ti, the
-shift, the angle or the polarization costs no new diagonalization.
+`LineModel` returns the same number of components in the same order at each
+field, including components whose strength falls to zero. It caches the last
+field solution, so changing only Ti, the shift, the angle or the polarization
+requires no new diagonalization.
 To inspect them, `discrete_spectrum(B)` gives the unbroadened components in that order
 (`wavenumber_cm`, observed `strength`, `delta_m`).
 
@@ -136,9 +138,11 @@ from scipy.optimize import least_squares
 
 def residual(p):                     # data: measured spectrum on wl
     B, Ti, area, background = p
-    return area * he.spectrum(wl, B=B, Ti_eV=Ti, instrument_fwhm_A=0.02) + background - data
+    shape = he.spectrum(wl, B=B, Ti_eV=Ti, instrument_fwhm_A=0.02, normalize=True)
+    return area * shape + background - data
 
-fit = least_squares(residual, x0=[3.0, 2.0, 1.0, 0.0])
+fit = least_squares(residual, x0=[3.0, 2.0, 1.0, 0.0],
+                    bounds=([-np.inf, 0, 0, -np.inf], np.inf))
 
 # hydrogen-like lines in B and a static electric field F [V/m] at any angle to B
 stark = zpb.StarkLineModel("C VI", 8, 7)
@@ -147,7 +151,8 @@ I = stark.spectrum(np.linspace(5285, 5296, 4000), B=2.5, F=2e5, field_angle_deg=
 ```
 
 `StarkLineModel` diagonalizes the full n shell (2n² states), so the electric field
-mixes l and M. Its components therefore have no single ΔM (`delta_m` is `None`).
+mixes l and, when oblique to B, also mixes M. The discrete spectrum returns
+`delta_m=None`.
 The polarization is either unpolarized (`"all"`), unweighted (`"none"`) or a
 polarizer angle.
 
@@ -214,8 +219,8 @@ line), one batched `eigh` otherwise.
 (multi-threaded exponentials, included in Anaconda) for large blocks when it is
 installed; for small blocks its thread start-up costs more than it saves. Gaussian
 components more than 12 σ from a block of grid points are skipped, so narrow lines on
-wide grids cost less, and exponents far in the tails are clamped at −700, where exp
-would underflow.
+wide grids cost less. Exponents in the far tails are clamped at −700 to avoid
+underflow.
 
 ## Examples (`examples/`, outputs in `examples/output/`)
 
@@ -234,8 +239,11 @@ would underflow.
   calculations check a field limit by default.
 * Stark effect only for hydrogen-like lines, and only for a static field
   (`StarkLineModel`). There is no microfield distribution or Stark broadening.
-* Intensities are line strengths, assuming statistically populated upper sub-levels
-  (except with `l_population`). The ν³ factor across a line is neglected.
+* Relative intensities assume equally populated upper magnetic sublevels by
+  default. For hydrogen-like lines, `l_population` can change the weights by l.
+  The model treats the radiative frequency factor as constant across a multiplet.
+  For equal populations and dipole strengths, bluer components would emit
+  slightly more photons (rate ∝ ν³) and carry slightly more power (∝ ν⁴).
 * The line data give level energies but no singlet–triplet mixing amplitudes.
 * No hyperfine structure.
 

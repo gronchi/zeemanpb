@@ -571,9 +571,18 @@ The strengths assume statistical magnetic-sublevel populations, with optional
 upper-\(l\) weights for hydrogen-like radiators. The model omits
 \(M\)-dependent alignment and coherence from anisotropic processes such as
 beam excitation and charge exchange. These can affect the relative
-\(\pi/\sigma\) intensities. The output also omits the radiative frequency
-factor across the components (\(\nu^3\) for photon rates and \(\nu^4\) for
-radiated power). The transition operator is electric dipole. Magnetic-dipole
+\(\pi/\sigma\) intensities.
+
+When assigning relative intensities, the model treats the radiative frequency
+factor as constant across the multiplet. For equal upper-state populations and
+equal dipole strengths, it therefore assigns equal integrated intensities to
+two components. In spontaneous emission, the bluer component emits photons
+at a slightly higher rate because the rate scales as \(\nu^3\). Its radiated
+power scales as \(\nu^4\), since each photon carries energy \(h\nu\).
+This approximation affects component areas. Each component's wavelength still
+comes from its own transition energy.
+
+The transition operator is electric dipole. Magnetic-dipole
 (M1) and electric-quadrupole (E2) lines require different operators.
 
 \subsection{Viewing geometry and radiative transfer}
