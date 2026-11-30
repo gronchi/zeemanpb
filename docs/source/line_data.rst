@@ -47,7 +47,7 @@ The same format serves the package file, your own files and a dict passed direct
     tr = zpb.ls_line("He I 7065 test", lines=mine)
     all_lines = zpb.load_lines() + mine
 
-Every entry is validated when it is loaded or passed in: a misspelt or missing key, a
+Every entry is validated when it is loaded or passed in: a misspelled or missing key, a
 J that L and S do not allow, a repeated J, an l that does not change by 1, or an L that
 the parent and l cannot form raise an error naming the line.
 

@@ -36,7 +36,7 @@ def test_singlet_normal_zeeman():
     c = zpb.ls_line("He I 6678").components(4.0)
     nu = c.wavenumber_cm
     for dm in (-1, 0, 1):
-        assert np.ptp(nu[c.delta_m == dm]) < 1e-3 * BOHR_MAGNETON_CM * 4.0   # one position per polarisation
+        assert np.ptp(nu[c.delta_m == dm]) < 1e-3 * BOHR_MAGNETON_CM * 4.0   # one position per polarization
     shift = nu[c.delta_m == 1].mean() - nu[c.delta_m == 0].mean()
     assert shift == pytest.approx(BOHR_MAGNETON_CM * 4.0, rel=2e-3)
 

@@ -97,8 +97,8 @@ def test_jk_levels_measured_g_are_consistent():
 
 
 def test_c_iv_2524_upper_interval_is_hydrogenic_estimate():
-    """C IV 5f 2F: NIST lists one energy; the catalogue uses the 1.0 cm-1 Dirac estimate
-    (Z_core = 4) about that energy as centre of gravity, J = 7/2 above J = 5/2."""
+    """C IV 5f 2F: NIST lists one energy; the catalog uses the 1.0 cm-1 Dirac estimate
+    (Z_core = 4) about that energy as center of gravity, J = 7/2 above J = 5/2."""
     from zeemanpb.constants import FINE_STRUCTURE, RYDBERG_CM
     levels = {lv["J"]: lv["energy_cm"] for lv in zpb.find_line("C IV 2524")["upper"]["levels"]}
     split = levels[3.5] - levels[2.5]

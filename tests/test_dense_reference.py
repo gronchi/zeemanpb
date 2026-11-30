@@ -19,7 +19,7 @@ def _dense(tr, B):
     E, V, Mb = [], [], []
     for man in (tr.upper, tr.lower):
         man._build_basis()
-        ref = np.mean(np.diag(man._h0))           # centred: absolute energies (~1e5 cm^-1) would cost digits
+        ref = np.mean(np.diag(man._h0))           # centered: absolute energies (~1e5 cm^-1) would cost digits
         w, v = np.linalg.eigh(man._h0 - ref * np.eye(len(man._h0)) + BOHR_MAGNETON_CM * B * man._zeeman)
         E.append(w + ref)
         V.append(v)
@@ -35,8 +35,8 @@ def _dense(tr, B):
     return np.concatenate(k), np.concatenate(s), np.concatenate(q)
 
 
-def _bins(k, s, q, centres, tol=1e-7):
-    return np.array([[s[(q == dq) & (np.abs(k - c) < tol)].sum() for c in centres] for dq in (-1, 0, 1)])
+def _bins(k, s, q, centers, tol=1e-7):
+    return np.array([[s[(q == dq) & (np.abs(k - c) < tol)].sum() for c in centers] for dq in (-1, 0, 1)])
 
 
 def _parts(line):
@@ -58,9 +58,9 @@ def test_engine_matches_dense_solver(make, B):
     k_ref = np.concatenate([r[0] for r in ref])
     s_ref = np.concatenate([r[1] for r in ref])
     q_ref = np.concatenate([r[2] for r in ref])
-    centres = np.unique(np.round(k_ref[s_ref > 1e-14], 6))
-    got = _bins(c.wavenumber_cm, c.strength, c.delta_m, centres)
-    want = _bins(k_ref, s_ref, q_ref, centres)
+    centers = np.unique(np.round(k_ref[s_ref > 1e-14], 6))
+    got = _bins(c.wavenumber_cm, c.strength, c.delta_m, centers)
+    want = _bins(k_ref, s_ref, q_ref, centers)
     np.testing.assert_allclose(got, want, rtol=1e-9, atol=1e-12 * want.max())
     assert c.strength.sum() == pytest.approx(s_ref.sum(), rel=1e-12)          # nothing lost or added
 

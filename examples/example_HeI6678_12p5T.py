@@ -32,9 +32,9 @@ lc = c.mean_wavelength_A()
 wl = np.linspace(lc - 4.5, lc + 4.5, 6000)
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 4.8), gridspec_kw={"width_ratios": [2, 1]})
-colours = ["#2a6fdb", "#e07b00", "#c0392b"]
+colors = ["#2a6fdb", "#e07b00", "#c0392b"]
 profiles = {}
-for T, col in zip(temps, colours):
+for T, col in zip(temps, colors):
     I = zpb.line_profile(c, wl, Ti_eV=T, theta_deg=theta)
     Ipi = zpb.line_profile(c, wl, Ti_eV=T, theta_deg=theta, polarization="pi")
     Isg = zpb.line_profile(c, wl, Ti_eV=T, theta_deg=theta, polarization="sigma")
@@ -57,10 +57,10 @@ ax1.grid(alpha=0.25)
 # zoom on the red sigma component to show the line shape vs temperature
 cen_sm = np.average(lam[c.delta_m == -1], weights=s[c.delta_m == -1])
 z = (wl > cen_sm - 1.2) & (wl < cen_sm + 1.2)
-for T, col in zip(temps, colours):
+for T, col in zip(temps, colors):
     I = profiles[T][0]
     ax2.plot(wl[z], I[z] / I[z].max(), color=col, label=f"{T:g} eV")
-ax2.set_title("σ⁻ (red) component, peak-normalised")
+ax2.set_title("σ⁻ (red) component, peak-normalized")
 ax2.set_xlabel("wavelength (air) [Å]")
 ax2.grid(alpha=0.25)
 ax2.legend(frameon=False)

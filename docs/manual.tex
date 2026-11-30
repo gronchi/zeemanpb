@@ -159,14 +159,14 @@ Module & Role\\
 
 \section{Atomic data and radiator models}
 \subsection{LS-coupled multiplets}
-Use \code{list_lines()} to see the bundled multiplets. The catalogue uses level
+Use \code{list_lines()} to see the bundled multiplets. The catalog uses level
 energies from the NIST Atomic Spectra Database (ASD) and records exceptions in
 the line entry. For example, the C IV 2524 entry assigns a hydrogenic
 fine-structure interval to the unresolved upper \(5f\,{}^2F\) term and takes
-the NIST term energy as its centre of gravity. The solver uses a tabulated
+the NIST term energy as its center of gravity. The solver uses a tabulated
 Land\'e factor where available and calculates the LS value otherwise.
 
-To construct a transition, pass a catalogue name or a line dictionary to
+To construct a transition, pass a catalog name or a line dictionary to
 \code{ls_line}. The dictionary specifies the emitter mass in atomic mass units,
 the total spin \(S\), the core orbital angular momentum \(L_{\rm parent}\), and
 the upper and lower terms. Each term specifies the active electron's \(l\),
@@ -179,7 +179,7 @@ To build an entry from a NIST level table, give \code{nist_line} the upper
 and lower configurations and terms in NIST notation. For a one-electron
 transition between LS terms, it infers the active electron and parent term.
 Use \code{save_lines} and \code{load_lines} to store and retrieve a custom JSON
-catalogue. Validation checks the entry structure, angular momenta, and allowed
+catalog. Validation checks the entry structure, angular momenta, and allowed
 change in \(l\).
 
 Use \code{LSTerm}, \code{LSManifold} and \code{LSTransition} for custom coupled terms.
@@ -234,7 +234,7 @@ within a fixed \(M\) block come from
 \((\mu_B B/hc)(g_s-g_L)\langle LSJM|S_z|LSJ'M\rangle\).
 These off-diagonal elements connect levels with \(\lvert J-J^\prime\rvert=1\). The code
 uses \(g_L=1-m_e/M_{\rm mass}\) and the electron spin factor from
-\code{scipy.constants}. For LS catalogue entries, \code{use_tabulated_g=False}
+\code{scipy.constants}. For LS catalog entries, \code{use_tabulated_g=False}
 selects the calculated LS diagonal factors.
 
 \begin{itemize}
@@ -348,7 +348,7 @@ symmetry gives \(U=0\). The component weights are
 (I,Q,V)_\pi=\sin^2\theta\,(1,1,0),\qquad
 (I,Q,V)_{\sigma^\pm}=\left(\tfrac{1+\cos^2\theta}{2},\,-\tfrac{\sin^2\theta}{2},\,\pm\cos\theta\right).
 \end{equation}
-A linear polarizer transmits \((I+Q\cos2\psi)/2\), an ideal circular analyser
+A linear polarizer transmits \((I+Q\cos2\psi)/2\), an ideal circular analyzer
 \((I\pm V)/2\). The \code{LineModel} methods \code{stokes_discrete} and
 \code{stokes_spectrum} return these components, so one evaluation serves every
 polarizer angle.
@@ -376,7 +376,7 @@ numerical \code{polarization} angle in degrees, specifies a linear polarizer
 measured from the sky projection of \(\mathbf B\) and gives
 \(|\hat{\boldsymbol\epsilon}\cdot\mathbf d|^2\) with the axes of
 Figure~\ref{fig:geometry}. With an oblique electric field the sense of rotation
-matters. Positive \(\psi\) is measured from \(\hat{\mathbf e}_A\) towards \(\hat{\mathbf e}_B\),
+matters. Positive \(\psi\) is measured from \(\hat{\mathbf e}_A\) toward \(\hat{\mathbf e}_B\),
 the \code{OBS.POL.ANG} convention of EZSSS.
 
 \begin{lstlisting}
@@ -392,7 +392,7 @@ Here \(B\) is in tesla and \(F\) in \(\mathrm{V\,m^{-1}}\). The discrete
 spectrum uses \code{delta_m=None}. The \code{spectrum} method applies the viewing geometry to the dipole strengths before broadening.
 
 \section{Line profiles and numerical choices}
-Let \(\lambda_i\) be a shifted component centre, \(S_i^{\rm obs}\) its
+Let \(\lambda_i\) be a shifted component center, \(S_i^{\rm obs}\) its
 viewing-weighted strength, and \(T_i\) the ion temperature supplied in eV.
 The Gaussian standard deviation and Lorentzian half-width are
 \begin{equation}
@@ -496,8 +496,8 @@ magnetic coupling, whereas ADAS603 approximates this coefficient by one.
 In the intermediate-field examples, this choice shifts some component
 wavelengths by up to about \(3\,\mathrm{m\angstrom}\).
 
-The compiled C comparison also reflects differences in the atomic catalogues
-and air-wavelength conventions. With the earlier catalogue, all 148 finite
+The compiled C comparison also reflects differences in the atomic catalogs
+and air-wavelength conventions. With the earlier catalog, all 148 finite
 cases met the tolerances of \(10^{-4}\,\angstrom\) in wavelength and
 \(10^{-5}\) of the peak component strength. In the subsequent run with NIST
 level energies, 78 of 148 finite cases exceeded at least one tolerance.
@@ -545,7 +545,7 @@ are of order \(0.2\,\mathrm{cm}^{-1}\), equivalent to about
 triplet profiles at low ion temperature. Hyperfine shifts can also matter
 for precision hydrogen-isotope spectroscopy.
 
-The bundled LS line catalogue contains one term per side and supplies
+The bundled LS line catalog contains one term per side and supplies
 no singlet--triplet mixing amplitudes. Custom \code{LSManifold} objects can
 include those amplitudes and produce intercombination components.
 This is relevant near the He I \(3\,{}^1D_2/3\,{}^3D_2\) anticrossing

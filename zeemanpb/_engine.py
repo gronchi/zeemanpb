@@ -1,7 +1,7 @@
 """Block engine shared by every route (private).
 
 The M blocks of all manifolds of a line (upper and lower, and every part of a
-TransitionSum) are centred on their manifold's mean energy, padded into one
+TransitionSum) are centered on their manifold's mean energy, padded into one
 stack and diagonalized in a single call: a closed form for 2x2 blocks (every
 hydrogen-like line), one batched eigh otherwise.
 
@@ -36,7 +36,7 @@ def _eigh_2x2(H):
 class _BlockStack:
     """The M blocks of several manifolds, padded into one (n_blocks, S, S) stack.
 
-    Each manifold is centred on its mean zero-field energy (e_ref) before its
+    Each manifold is centered on its mean zero-field energy (e_ref) before its
     blocks are stacked. Padding rows are decoupled and placed above the
     Gershgorin bound of the stack, so every block's eigenvalues come out first,
     in ascending order, exactly as in the unpadded problem. 2x2 stacks (every

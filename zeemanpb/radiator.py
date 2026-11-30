@@ -182,7 +182,7 @@ class LSManifold:
                     ia, ib = coupled_index[(ta, J, M)], coupled_index[(tb, J, M)]
                     h0[np.ix_([ia, ib], [ia, ib])] = sub
         # Eigenstates are output M block by M block (ascending M), in energy order inside a block.
-        # Blocks of equal size are diagonalised together: idx[b, r] = basis index, pos[b, c] = output index.
+        # Blocks of equal size are diagonalized together: idx[b, r] = basis index, pos[b, c] = output index.
         e0 = np.diag(h0)
         basis_label = [s[:2] for s in coupled]
         state_label = [(self.terms[it].label, J) for (it, J, M) in coupled]

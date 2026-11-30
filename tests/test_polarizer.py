@@ -101,7 +101,7 @@ def test_stark_polarizer_follows_the_ezsss_axes():
     e_b = np.array([-np.sin(f), np.cos(f), 0.0])
     k = np.array([np.sin(t) * np.cos(f), np.sin(t) * np.sin(f), np.cos(t)])
     np.testing.assert_allclose([e_a @ k, e_b @ k, e_a @ e_b], 0.0, atol=1e-15)
-    assert e_a @ np.array([0.0, 0.0, 1.0]) > 0                       # towards +B
+    assert e_a @ np.array([0.0, 0.0, 1.0]) > 0                       # toward +B
     _, ax, ay, az, _ = stark.amplitudes(2.5, 3e5, 50.0)
     for psi in (25.0, -25.0, 60.0):
         e = np.cos(np.deg2rad(psi)) * e_a + np.sin(np.deg2rad(psi)) * e_b

@@ -34,13 +34,15 @@ Tests
    * - ``test_spectrum.py``
      - air wavelengths (NIST example, vacuum cut-offs)
    * - ``test_nist.py``
-     - ``nist_line`` from saved NIST extracts (``tests/data``); the download test runs
-       with ``ZEEMANPB_NETWORK_TESTS=1``
+     - ``nist_line`` from saved NIST extracts (``tests/data``): He I 5876 equals the
+       catalog, NIST g, parent inference, errors; the download test runs with
+       ``ZEEMANPB_NETWORK_TESTS=1``
    * - ``test_elements.py``
      - spectrum names in both notations, hydrogen-like ions of any element, masses, the
        high-Z warning, Lyman α against NIST
    * - ``test_polarizer.py``
-     - ``Polarizer`` and Stokes I, Q, V; agreement with the dipole vectors of
+     - ``Polarizer``: crossed polarizers add to the unpolarized spectrum and equal
+       (I + Q cos 2ψ)/2; limits of I, Q, V; agreement with the dipole vectors of
        ``StarkLineModel`` at F = 0
    * - ``test_angular.py``
      - Wigner symbols against reference values; both backends

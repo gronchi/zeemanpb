@@ -134,13 +134,13 @@ def line_profile(comps: Components, wavelength_A, Ti_eV: float = 0.0, mass_amu: 
             raise ValueError(f"{name} must be finite and nonnegative")
     if Ti_eV > 0 and (not np.isfinite(mass) or mass <= 0):
         raise ValueError("mass_amu must be finite and positive for Doppler broadening")
-    centre = comps.wavelength_A(air) * (1.0 + v_los_kms * 1e3 / SPEED_OF_LIGHT)
+    center = comps.wavelength_A(air) * (1.0 + v_los_kms * 1e3 / SPEED_OF_LIGHT)
     weight = comps.weighted(theta_deg, polarization)
     keep = weight > 0
-    centre, weight = centre[keep], weight[keep]
+    center, weight = center[keep], weight[keep]
     sigma_instrument = instrument_fwhm_A * FWHM_TO_SIGMA
-    sigma_doppler = doppler_sigma(centre, Ti_eV, mass) if Ti_eV > 0 else 0.0
-    sigma = np.broadcast_to(np.hypot(sigma_doppler, sigma_instrument), centre.shape)
+    sigma_doppler = doppler_sigma(center, Ti_eV, mass) if Ti_eV > 0 else 0.0
+    sigma = np.broadcast_to(np.hypot(sigma_doppler, sigma_instrument), center.shape)
     gamma = 0.5 * lorentz_fwhm_A
     if method not in METHODS:
         raise ValueError(f"method must be one of {METHODS}, got {method!r}")
@@ -148,14 +148,14 @@ def line_profile(comps: Components, wavelength_A, Ti_eV: float = 0.0, mass_amu: 
         raise ValueError("need a finite Doppler temperature, instrument width or Lorentz width")
     shape = grid.shape
     grid = grid.ravel()
-    split = method == "split" or (method == "auto" and (gamma > 0 or grid.size * centre.size >= SPLIT_AUTO_ELEMENTS))
+    split = method == "split" or (method == "auto" and (gamma > 0 or grid.size * center.size >= SPLIT_AUTO_ELEMENTS))
     out = None
-    if not grid.size or not centre.size:
+    if not grid.size or not center.size:
         out = np.zeros_like(grid)
     elif split and use_fft and sigma.min() > 0:
-        out = _split_fft(grid, centre, weight, sigma, gamma)
+        out = _split_fft(grid, center, weight, sigma, gamma)
     if out is None:
-        out = _direct(grid, centre, weight, sigma, gamma, use_fft)
+        out = _direct(grid, center, weight, sigma, gamma, use_fft)
     if normalize:
         if np.any(grid[1:] < grid[:-1]):
             order = np.argsort(grid)
@@ -174,7 +174,7 @@ def stokes_profile(comps: Components, wavelength_A, Ti_eV: float = 0.0, theta_de
     Three profiles, of the π, σ⁺ and σ⁻ components with unit weights, are combined with
     the weights of :func:`zeemanpb.stokes_weights`; Q is referred to the projection of B
     on the sky. A linear polarizer at ψ from that axis transmits :math:`(I + Q\cos2\psi)/2`,
-    an ideal circular analyser :math:`(I \pm V)/2`.
+    an ideal circular analyzer :math:`(I \pm V)/2`.
 
     Parameters
     ----------
@@ -216,14 +216,14 @@ def stokes_profile(comps: Components, wavelength_A, Ti_eV: float = 0.0, theta_de
 
 
 # ---------------------------------------------------------------- evaluation
-def _direct(grid, centre, weight, sigma, gamma, use_fft):
+def _direct(grid, center, weight, sigma, gamma, use_fft):
     """method="direct": Gaussian sum, Lorentzian sum, or Voigt (FFT on uniform grids, else per component)."""
     if gamma == 0:
-        return _gaussian_sum(grid, centre, weight, sigma)
+        return _gaussian_sum(grid, center, weight, sigma)
     if np.all(sigma == 0):
-        return _lorentzian_sum(grid, centre, weight, gamma)
-    out = _voigt_fft(grid, centre, weight, sigma, gamma) if use_fft else None
-    return _voigt_direct(grid, centre, weight, sigma, gamma) if out is None else out
+        return _lorentzian_sum(grid, center, weight, gamma)
+    out = _voigt_fft(grid, center, weight, sigma, gamma) if use_fft else None
+    return _voigt_direct(grid, center, weight, sigma, gamma) if out is None else out
 
 
 def _rows(n_components):
@@ -231,10 +231,10 @@ def _rows(n_components):
     return max(16, BLOCK_ELEMENTS // max(n_components, 1))
 
 
-def _gaussian_sum(y, centre, weight, sigma):
+def _gaussian_sum(y, center, weight, sigma):
     """sum_i weight_i * N(y; centre_i, sigma_i) for any grid y (1-D)."""
-    order = np.argsort(centre)
-    centre, weight, sigma = centre[order], weight[order], sigma[order]
+    order = np.argsort(center)
+    center, weight, sigma = center[order], weight[order], sigma[order]
     inv = 1.0 / sigma
     amp = weight * inv / SQRT_2PI
     reach = GAUSS_CUTOFF_SIGMA * sigma.max()
@@ -242,15 +242,15 @@ def _gaussian_sum(y, centre, weight, sigma):
     perm = np.argsort(y, kind="stable")
     ys = y[perm]
     res = np.zeros(len(y))
-    rows = _rows(len(centre))
+    rows = _rows(len(center))
     for s in range(0, len(ys), rows):
         yb = ys[s:s + rows]
-        a = np.searchsorted(centre, yb[0] - reach)              # components that can reach this block
-        b = np.searchsorted(centre, yb[-1] + reach, side="right")
+        a = np.searchsorted(center, yb[0] - reach)              # components that can reach this block
+        b = np.searchsorted(center, yb[-1] + reach, side="right")
         if a == b:
             continue
-        c, i = centre[a:b], inv[a:b]
-        far = max(yb[-1] - centre[a], centre[b - 1] - yb[0]) * inv_max   # bound on |y - c| / sigma (sorted)
+        c, i = center[a:b], inv[a:b]
+        far = max(yb[-1] - center[a], center[b - 1] - yb[0]) * inv_max   # bound on |y - c| / sigma (sorted)
         clamp = 0.5 * far * far > -EXP_FLOOR                               # some exp may underflow (slow)
         if _numexpr is not None and len(yb) * (b - a) >= NUMEXPR_MIN_ELEMENTS:
             expr = ("exp(where(((g - c) * i) ** 2 > f, f, ((g - c) * i) ** 2) * -0.5)" if clamp
@@ -270,13 +270,13 @@ def _gaussian_sum(y, centre, weight, sigma):
     return out
 
 
-def _lorentzian_sum(y, centre, weight, gamma):
+def _lorentzian_sum(y, center, weight, gamma):
     """sum_i weight_i * L(y; centre_i, gamma)."""
     out = np.empty(len(y))
     amp = weight * gamma / np.pi
-    rows = _rows(len(centre))
+    rows = _rows(len(center))
     for s in range(0, len(y), rows):
-        x = np.subtract.outer(y[s:s + rows], centre)
+        x = np.subtract.outer(y[s:s + rows], center)
         np.square(x, out=x)
         x += gamma * gamma
         np.reciprocal(x, out=x)
@@ -284,13 +284,13 @@ def _lorentzian_sum(y, centre, weight, gamma):
     return out
 
 
-def _voigt_direct(y, centre, weight, sigma, gamma):
+def _voigt_direct(y, center, weight, sigma, gamma):
     """sum_i weight_i * V(y; centre_i, sigma_i, gamma), per-component Faddeeva evaluation."""
     from scipy.special import voigt_profile                   # imported only when needed
     out = np.empty(len(y))
-    rows = _rows(len(centre))
+    rows = _rows(len(center))
     for s in range(0, len(y), rows):
-        out[s:s + rows] = voigt_profile(np.subtract.outer(y[s:s + rows], centre), sigma, gamma) @ weight
+        out[s:s + rows] = voigt_profile(np.subtract.outer(y[s:s + rows], center), sigma, gamma) @ weight
     return out
 
 
@@ -322,7 +322,7 @@ def _spread_width(n_components, width_range, fft_size):
     return best[1]
 
 
-def _split_fft(grid, centre, weight, sigma, gamma):
+def _split_fft(grid, center, weight, sigma, gamma):
     """Gaussian or Voigt sum by Gaussian splitting and one FFT convolution; None if the grid is not uniform.
 
     Components are grouped by width (sorted, greedy) so that in each group the spread
@@ -332,7 +332,7 @@ def _split_fft(grid, centre, weight, sigma, gamma):
     """
     from scipy import fft
     if grid[-1] < grid[0]:                                    # descending grid
-        out = _split_fft(grid[::-1], centre, weight, sigma, gamma)
+        out = _split_fft(grid[::-1], center, weight, sigma, gamma)
         return None if out is None else out[::-1]
     s_min = float(sigma.min())
     dx = _uniform_step(grid, UNIFORM_TOL * (min(s_min, gamma) if gamma > 0 else s_min))
@@ -341,15 +341,15 @@ def _split_fft(grid, centre, weight, sigma, gamma):
     n_out = len(grid)
     if gamma == 0:                                            # far components contribute < exp(-72)
         reach = GAUSS_CUTOFF_SIGMA * sigma
-        near = (centre + reach >= grid[0]) & (centre - reach <= grid[-1])
+        near = (center + reach >= grid[0]) & (center - reach <= grid[-1])
         if not near.any():
             return np.zeros(n_out)
-        centre, weight, sigma = centre[near], weight[near], sigma[near]
+        center, weight, sigma = center[near], weight[near], sigma[near]
     target = SPLIT_FRACTION * s_min / 2
     if gamma > 0:
         target = min(target, 0.25 * gamma)
     max_size = 4 * MAX_FFT_POINTS
-    span_wavelength = max(grid[-1], centre.max()) - min(grid[0], centre.min())
+    span_wavelength = max(grid[-1], center.max()) - min(grid[0], center.min())
     target = min(dx, target)
     if not target > 0 or target <= span_wavelength / max_size:
         return None
@@ -357,9 +357,9 @@ def _split_fft(grid, centre, weight, sigma, gamma):
     h = dx / m
     s_lo = 2.0 * h                                            # narrowest spread width: 2 fine steps
     order = np.argsort(sigma)
-    centre, weight, sigma = centre[order], weight[order], sigma[order]
+    center, weight, sigma = center[order], weight[order], sigma[order]
     s2 = sigma * sigma
-    kc = np.rint((centre - grid[0]) / h).astype(np.int64)
+    kc = np.rint((center - grid[0]) / h).astype(np.int64)
     Rr = int(np.ceil(GAUSS_CUTOFF_SIGMA * sigma[-1] / h))     # padding for the common Gaussians
     n_est = max((n_out - 1) * m, int(kc.max())) - min(0, int(kc.min())) + 1
     size_est = (3 * n_est if gamma > 0 else n_est) + 4 * Rr
@@ -388,7 +388,7 @@ def _split_fft(grid, centre, weight, sigma, gamma):
     for a, b in groups:
         sr2 = max(s2[a] - s_lo * s_lo, 0.0)                   # common width^2 of this group
         inv = 1.0 / np.sqrt(np.maximum(s2[a:b] - sr2, s_lo * s_lo))
-        base = (grid[0] + h * kc[a:b] - centre[a:b]) * inv    # (fine point - centre) / sigma_s at offset 0
+        base = (grid[0] + h * kc[a:b] - center[a:b]) * inv    # (fine point - center) / sigma_s at offset 0
         step = h * inv
         amp = weight[a:b] * inv / SQRT_2PI
         if _numexpr is not None and len(base) * len(off) >= NUMEXPR_MIN_ELEMENTS:
@@ -408,7 +408,7 @@ def _split_fft(grid, centre, weight, sigma, gamma):
         S = np.bincount(idx.ravel(), weights=x.ravel(), minlength=n)
         Fg = fft.rfft(S, size)
         if sr2 > 0:
-            Fg *= np.exp(-0.5 * sr2 * omega * omega)          # Gaussian(sigma_r) kernel, centred at 0
+            Fg *= np.exp(-0.5 * sr2 * omega * omega)          # Gaussian(sigma_r) kernel, centered at 0
         F += Fg
     if gamma > 0:
         d = h * np.arange(-L, L + 1)
@@ -418,22 +418,22 @@ def _split_fft(grid, centre, weight, sigma, gamma):
     return np.ascontiguousarray(conv[start:start + (n_out - 1) * m + 1:m])
 
 
-def _voigt_fft(grid, centre, weight, sigma, gamma):
+def _voigt_fft(grid, center, weight, sigma, gamma):
     """Voigt sum as (Gaussian sum) * Lorentzian by FFT; None if the grid is not uniform or too fine."""
     from scipy.signal import fftconvolve
     n = len(grid)
     if n < 2 or sigma.min() <= 0:
         return None
     if grid[-1] < grid[0]:                                    # descending grid
-        out = _voigt_fft(grid[::-1], centre, weight, sigma, gamma)
+        out = _voigt_fft(grid[::-1], center, weight, sigma, gamma)
         return None if out is None else out[::-1]
     dx = (grid[-1] - grid[0]) / (n - 1)                       # not grid[1] - grid[0]: cancellation error
     if not dx > 0:
         return None
     if np.max(np.abs(grid - (grid[0] + dx * np.arange(n)))) > UNIFORM_TOL * min(sigma.min(), gamma):
         return None
-    lo = min(grid[0], (centre - GAUSS_CUTOFF_SIGMA * sigma).min())
-    hi = max(grid[-1], (centre + GAUSS_CUTOFF_SIGMA * sigma).max())
+    lo = min(grid[0], (center - GAUSS_CUTOFF_SIGMA * sigma).min())
+    hi = max(grid[-1], (center + GAUSS_CUTOFF_SIGMA * sigma).max())
     target = min(dx, 0.5 * sigma.min(), 0.25 * gamma)
     if not target > 0 or target <= (hi - lo) / MAX_FFT_POINTS:
         return None
@@ -443,7 +443,7 @@ def _voigt_fft(grid, centre, weight, sigma, gamma):
     n_fine = k1 - k0 + 1
     if n_fine > MAX_FFT_POINTS:
         return None
-    G = _gaussian_sum(grid[0] + h * np.arange(k0, k1 + 1), centre, weight, sigma)
+    G = _gaussian_sum(grid[0] + h * np.arange(k0, k1 + 1), center, weight, sigma)
     d = h * np.arange(-(n_fine - 1), n_fine)
     lorentz = (gamma / np.pi) / (d * d + gamma * gamma)
     conv = fftconvolve(lorentz, G, mode="valid") * h          # conv[j] = profile at fine point j

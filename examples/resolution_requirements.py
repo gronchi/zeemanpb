@@ -156,7 +156,7 @@ if __name__ == "__main__":
         ax.set_title(title)
         ax.set_xlabel("wavelength (air) [Å]")
         ax.grid(alpha=0.3)
-    axes[0].set_ylabel("normalised intensity")
+    axes[0].set_ylabel("normalized intensity")
     axes[0].legend(frameon=False, loc="upper left", fontsize=15)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "resolution_profiles_1eV.png"), dpi=150)

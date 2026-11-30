@@ -31,7 +31,7 @@ def _init_pywigxjpf():
         if abs(wig.wig3jj(1, 1, 2, 1, -1, 0) - 0.4082482904638631) > 1e-15:   # (1/2 1/2 1; 1/2 -1/2 0)
             return None
         return wig
-    except Exception:                          # not installed, or failed to load / initialise
+    except Exception:                          # not installed, or failed to load / initialize
         return None
 
 

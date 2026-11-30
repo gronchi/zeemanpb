@@ -119,6 +119,6 @@ Engine
 ------
 
 A new transition builds its basis, dipole matrices and component list once. At each
-field the M blocks of all its manifolds are centred on their mean energy, padded into
+field the M blocks of all its manifolds are centered on their mean energy, padded into
 one stack and diagonalized in a single call: a closed form for 2×2 blocks (every
 hydrogen-like line), one batched ``eigh`` otherwise.

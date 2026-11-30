@@ -101,7 +101,7 @@ def test_split_grid_shapes(components, kw):
     assert _err(zpb.line_profile(c, wl.reshape(30, 40), method="split", **kw).ravel(), ref) < TOL
     norm = zpb.line_profile(c, wl, method="split", normalize=True, **kw)
     assert trapezoid(norm, wl) == pytest.approx(1.0, rel=1e-12)
-    side = np.linspace(lam0 + 1.0, lam0 + 6.0, 500)             # line centre outside the grid
+    side = np.linspace(lam0 + 1.0, lam0 + 6.0, 500)             # line center outside the grid
     ref_side = _reference(c, side, **kw)
     assert np.max(np.abs(zpb.line_profile(c, side, method="split", **kw) - ref_side)) < TOL * ref.max()
 
@@ -134,15 +134,15 @@ def test_split_width_groups(monkeypatch, fft_cost, gamma, seed):
     monkeypatch.setattr(broadening, "SPLIT_FFT_COST", fft_cost)
     rng = np.random.default_rng(seed)
     n = int(rng.integers(1, 300))
-    centre = 5000.0 + rng.normal(0.0, 1.0, n)
+    center = 5000.0 + rng.normal(0.0, 1.0, n)
     weight = rng.random(n)
     sigma = 0.02 + 0.06 * rng.random(n)
     grid = np.linspace(4994.0, 5006.0, int(rng.integers(50, 3000)))
     if gamma == 0:
-        ref = broadening._gaussian_sum(grid, centre, weight, sigma)
+        ref = broadening._gaussian_sum(grid, center, weight, sigma)
     else:
-        ref = broadening._voigt_direct(grid, centre, weight, sigma, gamma)
-    out = broadening._split_fft(grid, centre, weight, sigma, gamma)
+        ref = broadening._voigt_direct(grid, center, weight, sigma, gamma)
+    out = broadening._split_fft(grid, center, weight, sigma, gamma)
     assert _err(out, ref) < TOL
 
 

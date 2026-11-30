@@ -5,6 +5,17 @@ The scripts are in ``examples/`` and write their figures to ``examples/output/``
 need the ``plot`` extra; run them from the repository root, e.g.
 ``python examples/example_HeI_CVI.py``.
 
+Quick start
+-----------
+
+``example_usage.py``: the code of :doc:`quickstart`, He I 5876 at 3 T and C VI 8→7 at
+2.5 T.
+
+.. figure:: ../../examples/output/usage.png
+   :width: 90%
+
+   Components (π, σ⁺, σ⁻) and profiles.
+
 He I and C VI in high fields
 ----------------------------
 

@@ -1,6 +1,6 @@
 r"""Results of a line calculation: components, discrete spectra, polarization and air wavelengths.
 
-- :class:`Components`: the labelled Zeeman / Paschen-Back components of a line
+- :class:`Components`: the labeled Zeeman / Paschen-Back components of a line
   (``LSTransition.components``), with unweighted line strengths;
 - :class:`DiscreteSpectrum`: wavenumbers and observed (angle- and
   polarization-weighted) strengths, as returned by ``LineModel`` and ``StarkLineModel``;
@@ -19,7 +19,7 @@ import numpy as np
 from .constants import WAVENUMBER_TO_EV
 
 # --------------------------------------------------------------------------
-# polarisation and observation geometry
+# polarization and observation geometry
 # --------------------------------------------------------------------------
 
 POLARIZATIONS = {
@@ -43,7 +43,7 @@ class Polarizer:
     projection of B on that plane (0: along the projected B, which passes the π light at
     θ = 90°; 90: across it). With B alone the emission is symmetric about B, so only ψ and
     θ matter; the sense of rotation matters only with an electric field
-    (:class:`~zeemanpb.StarkLineModel`: from :math:`\hat e_A`, the projected +B, towards
+    (:class:`~zeemanpb.StarkLineModel`: from :math:`\hat e_A`, the projected +B, toward
     :math:`\hat e_B = (-\sin\phi, \cos\phi, 0)`, the EZSSS convention).
 
     Pass it as ``polarization=Polarizer(angle)`` to ``line_profile``, ``Components``,
@@ -89,7 +89,7 @@ def stokes_weights(delta_m, theta_deg: float):
     Q is referred to the projection of B on the sky, :math:`Q = I_\parallel - I_\perp`; a
     linear polarizer at ψ from that axis transmits :math:`(I + Q\cos2\psi)/2`. V is the
     positive-minus-negative helicity intensity (photon spin along / against its direction
-    of travel); an ideal circular analyser transmits :math:`(I \pm V)/2`.
+    of travel); an ideal circular analyzer transmits :math:`(I \pm V)/2`.
 
     .. math::
 

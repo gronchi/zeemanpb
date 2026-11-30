@@ -240,7 +240,7 @@ class StarkLineModel:
             F = 0); ``"none"``: :math:`|\mathbf d|^2`, no angular weighting; a
             :class:`~zeemanpb.Polarizer` or a number: a linear polarizer at that angle [deg]
             from the projection of B on the sky (0: along B, i.e. π light at θ = 90°; 90:
-            across B), rotating from :math:`\hat e_A` towards
+            across B), rotating from :math:`\hat e_A` toward
             :math:`\hat e_B = (-\sin\phi, \cos\phi, 0)` as in EZSSS.
 
         Returns

@@ -1,6 +1,6 @@
 """Build the standalone manual (docs/manual.pdf) with pdfLaTeX.
 
-The auxiliary files go to a temporary directory, removed afterwards; pass
+The auxiliary files go to a temporary directory, removed afterward; pass
 ``--keep DIR`` to keep them (e.g. to inspect the full LaTeX log).
 """
 

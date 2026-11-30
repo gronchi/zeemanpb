@@ -4,7 +4,7 @@ zeemanpb is a standalone Python package for calculating atomic spectral line
 components and broadened profiles. One Hamiltonian solver connects zero field,
 weak-field normal and anomalous Zeeman splitting, intermediate-field mixing,
 and the Paschen–Back regime. The package calculates component wavelengths,
-strengths and polarisation for:
+strengths and polarization for:
 
 * LS multiplets of many-electron atoms and ions, such as **He I** (60 lines in `zeemanpb/data/ls_lines.json`; add your own, see *Line data*);
 * hydrogen-like ions of any element (validated for **H I, D I, T I, He II, C VI, Ne X**),
@@ -13,111 +13,17 @@ strengths and polarisation for:
 For hydrogen-like lines, `StarkLineModel` also supports a static electric field
 at an arbitrary angle to the magnetic field.
 
-The [theory and user manual (PDF)](docs/manual.pdf) covers the calculation workflow,
-the Hamiltonians, example spectra, numerical methods and validity limits. Rebuild
-it from [the LaTeX source](docs/manual.tex) with `python docs/build_manual.py`
-and a TeX distribution that provides `pdflatex`. The HTML documentation (manual pages
-and API reference) is built with Sphinx:
-
-```
-pip install ".[docs]"
-sphinx-build -M html docs/source docs/build      # open docs/build/html/index.html
-```
-
-## Physics
-
-For each upper and lower level group (a *manifold* of LS terms with fine-structure
-levels J and zero-field energies E_J), the Hamiltonian in a field B is
-
-```
-H = H0 + μB·B·(g_L L_z + g_s S_z)
-  = H0 + μB·B·[ g_J M  (diagonal)  +  (g_s − g_L)⟨J M|S_z|J±1 M⟩  (off-diagonal) ]
-```
-
-M is conserved, so H is block-diagonal in M, and each M block is diagonalised
-numerically. This works for any number of J levels and for several coupled terms.
-
-Component strengths are |⟨u|d_q|l⟩|². The eigenvectors are expanded on the LS basis,
-and the reduced element is
-
-|⟨L‖d‖L′⟩|² = l_max (2L+1)(2L′+1) {l l′ 1; L′ L L_parent}² R².
-
-The phases of both the Zeeman and the dipole operator come from one Clebsch–Gordan
-(Condon–Shortley) convention.
-
-Hydrogen-like ions use the same machinery, with each (n l) term handled as a
-j = l ± ½ doublet. The field does not couple different l, so a line is the sum of
-its l → l′ multiplets. The ingredients are:
-
-* Dirac energies with the reduced-mass Rydberg constant, plus the Lamb shift from Bethe-logarithm fits;
-* radial integrals from Gordon's closed form (Ann. Phys. 394, 1031, 1929; `radial_integral`),
-  evaluated with exact rational polynomials before the final square root;
-* the validity limit |B| ≤ Z²·5·10⁴ / n⁴ T (`HydrogenLikeIon.field_limit`).
-
-Ions are named in spectroscopic notation (`"Ar XVIII"`, the notation of NIST ASD) or by
-charge (`"Ar17+"`, `"Ar 17+"`); `zpb.parse_spectrum` reads both and gives the element, Z
-and charge. `hydrogen_like(ion)` builds any hydrogen-like ion: H I, D I, T I, He II, C VI and
-Ne X carry the n ranges validated against reference data; other ions are not range-checked.
-The mass is the nuclear mass for H, D and T and the standard atomic weight otherwise
-(`hydrogen_like("He II", mass_amu=3.0149)` for an isotope). Above Z = 10 a warning is issued:
-the Lamb shift is a Bethe-logarithm fit and finite nuclear size, higher-order QED and
-bound-electron g corrections are not included. Against the NIST Ritz wavelengths, Lyman α
-is short by 0.15 mÅ for C VI (4·10⁻⁶), 0.38 mÅ for Ar XVIII (1·10⁻⁴) and 0.50 mÅ for
-Fe XXVI (3·10⁻⁴, 2 eV), mostly from the underestimated 1s Lamb shift.
-
-Observation geometry and polarisation:
-
-* π components are weighted by sin²θ and σ components by (1+cos²θ)/2, where θ is the
-  angle between the line of sight and B.
-* `polarization` selects components: `"all"` (angle-weighted π+σ, the default),
-  `"none"` (no angular weighting), `"pi"`, `"sigma"`, `"sigma+"`, `"sigma-"`.
-* σ⁺ means ΔM = M_upper − M_lower = +1. The label identifies the magnetic
-  selection rule, and the wavelength comes from the two dressed energies.
-* `polarization=zpb.Polarizer(angle_deg)`: an ideal linear polarizer whose axis is at
-  `angle_deg` from the projection of B on the sky (0 passes the π light at θ = 90°).
-  It changes only the class weights before the convolution, to sin²θ cos²ψ for π and
-  (cos²θ cos²ψ + sin²ψ)/2 for σ±; two crossed polarizers add up to `"all"`. The same
-  object works in `line_profile`, `Components`, `LineModel` and `StarkLineModel`. The
-  axes follow the EZSSS theory manual: ψ turns from ê_A (the projection of +B on the
-  sky) towards ê_B = (−sin φ, cos φ, 0); the sense of rotation matters only with an
-  oblique electric field.
-* Stokes vector (optional, separate methods): `stokes_weights`, `Components.stokes`,
-  `LineModel.stokes_discrete` and `LineModel.stokes_spectrum` / `stokes_profile` return
-  I, Q, V (U = 0, Q referred to the projected B; V = positive minus negative helicity):
-  π: (sin²θ, sin²θ, 0), σ±: ((1+cos²θ)/2, −sin²θ/2, ±cos θ). A polarizer at ψ transmits
-  (I + Q cos 2ψ)/2 and a circular analyser (I ± V)/2, so one Stokes evaluation serves
-  any polarizer angle.
-
-Wavelengths between 2000 and 20 000 Å are converted to air with the Peck & Reeder formula of NIST ASD (standard air); outside that range they stay in vacuum, as in NIST ASD.
-
-Profiles are Voigt functions per component. The Gaussian width combines Doppler
-(Ti) and instrument FWHM in quadrature; the Lorentzian width is given directly.
-Profiles are area-normalised, so their integral equals the sum of the weighted strengths.
-How they are evaluated:
-
-* Pure Gaussian and pure Lorentzian profiles are summed directly.
-* All components share one Lorentzian width, so a Voigt profile is computed as the
-  Gaussian sum convolved with one Lorentzian. On a uniform wavelength grid (such as
-  `np.linspace`) this is an FFT convolution, exact to about 10⁻¹² of the peak.
-  Other grids, or `use_fft=False`, use `scipy.special.voigt_profile` per component.
-* `method="split"` (uniform grids): components are grouped by width (sort and split),
-  and in each group every Gaussian width is split as σᵢ² = σ_r,g² + σ_s,ᵢ². Every
-  component is spread on a fine grid as a narrow Gaussian (σ_s,ᵢ); each group is
-  transformed once and multiplied by its common Gaussian (σ_r,g), and the sum of the
-  groups by the Lorentzian, with one inverse FFT. Gaussian ∗ Gaussian is a Gaussian, so
-  this is the same profile, to about 10⁻¹¹ of the peak (FFT round-off).
-  `method="direct"` is the evaluation above. The default `method="auto"` uses split
-  for Voigt profiles and for Gaussian ones with at least 2¹⁷ grid points ×
-  components, where it is faster. Non-uniform grids, `use_fft=False`, pure Lorentzian
-  profiles and fine grids beyond the FFT size limit always use the direct path.
-
-Physical constants come from `scipy.constants` (`zeemanpb/constants.py`).
+The [documentation](https://gronchi.github.io/zeemanpb/) covers the physics, the line
+data, the observation geometry and polarization, the profiles, fitting, the tests and the
+API. The [theory and user manual (PDF)](docs/manual.pdf) covers the same material in one
+document; rebuild it with `python docs/build_manual.py` (needs `pdflatex`), and the HTML
+pages with `sphinx-build -M html docs/source docs/build` (needs the `docs` extra).
 
 ## Installation
 
 ```
 pip install .                    # from this folder; needs numpy and scipy
-pip install -e ".[test]"         # editable, for development, with pytest
+pip install -e ".[test]"         # editable, for development, with pytest (python -m pytest -q)
 pip install ".[plot,fast]"       # optional extras: matplotlib (examples); numexpr (faster profiles)
 pip install ".[wigner]"          # optional: exact Wigner symbols in C (needs a C compiler on Windows)
 pip install ".[docs]"            # optional: Sphinx, for the HTML documentation
@@ -146,6 +52,10 @@ I6 = zpb.line_profile(c6, np.linspace(5285, 5296, 4000), Ti_eV=300, theta_deg=90
 # non-statistical (e.g. charge-exchange) l populations, relative per sub-level
 cvi_cx = zpb.hydrogen_like("C VI").transition(8, 7, l_population={5: 2.0, 6: 1.5})
 ```
+
+![He I 5876 at 3 T and C VI 8→7 at 2.5 T: components and profiles](examples/output/usage.png)
+
+The components (π, σ⁺, σ⁻) and profiles of this code (`examples/example_usage.py`).
 
 ### Line data
 
@@ -201,7 +111,7 @@ or hole, or names its parent (e.g. `(4S*)`); otherwise pass `l=(l_lower, l_upper
 `L_parent`. Terms not in LS notation (jK coupling) are refused. The table is cached in
 `~/.cache/zeemanpb` (or `ZEEMANPB_CACHE`); nothing is downloaded unless you call these.
 
-Every entry is validated when it is loaded or passed in. A misspelt or missing key,
+Every entry is validated when it is loaded or passed in. A misspelled or missing key,
 a J that L and S don't allow, a repeated J, an l that doesn't change by 1, or an L
 that the parent and l can't form all raise an error naming the line. Levels keep
 their order in the file. `save_lines` writes one level per text line, which is the
@@ -230,44 +140,6 @@ s = stark.discrete_spectrum(B=2.5, F=2e5, field_angle_deg=90, theta_deg=80)
 mixes l and M. Its components therefore have no single ΔM (`delta_m` is `None`).
 The polarization is either unpolarized (`"all"`), unweighted (`"none"`) or a
 polarizer angle.
-
-### Main names
-
-| Object | Purpose |
-|---|---|
-| `ls_line(name or dict)`, `list_lines()`, `find_line(name)` | LS multiplets from the line data or a dict |
-| `load_lines(path)`, `save_lines(lines, path)`, `validate_line(entry)` | JSON line files |
-| `hydrogen_like(ion).transition(n_upper, n_lower)` | hydrogen-like lines (`TransitionSum`) |
-| `LSTransition.components(B)` → `Components` | component wavenumbers, strengths, `delta_m`, M values, labels |
-| `Components.weighted(theta_deg, polarization)` | angle- and polarisation-weighted strengths |
-| `Components.discrete_spectrum(theta_deg, polarization)` → `DiscreteSpectrum` | observed discrete spectrum |
-| `Components.wavelength_air_A`, `.wavelength_vacuum_A` | component wavelengths [Å] |
-| `line_profile(components, wavelength_A, Ti_eV, ...)` | broadened spectrum |
-| `LineModel(line)` | fast repeated evaluation for fitting (B, angle, polarization, profile) |
-| `StarkLineModel(ion, n_upper, n_lower)` | hydrogen-like lines in B and a static electric field |
-| `LSTerm`, `LSManifold`, `LSTransition`, `TransitionSum` | build your own level groups and lines |
-| `LSManifold.eigenstates(B)` | energies, eigenvectors, M values, labels |
-| `vacuum_to_air`, `polarization_weight` | air wavelengths; π/σ angular weights |
-| `wigner3j`, `wigner6j`, `clebsch_gordan`, `m_values` | exact angular-momentum algebra |
-
-### Package layout
-
-| Module | Content |
-|---|---|
-| `radiator.py` | the radiator: `LSTerm`, `LSManifold`, `Eigenstates`, `LSTransition`, `TransitionSum` (Hamiltonian, dipole matrix) |
-| `_engine.py` | private block engine shared by all routes: M blocks of all manifolds diagonalized in one call |
-| `spectrum.py` | results: `Components`, `DiscreteSpectrum`, `POLARIZATIONS`, `polarization_weight`, `vacuum_to_air` |
-| `line_model.py` | `LineModel`: repeated evaluation for fitting |
-| `stark.py` | `StarkLineModel`: hydrogen-like n shells in magnetic and electric fields |
-| `broadening.py` | `line_profile`, `doppler_sigma`: Doppler, instrument and Lorentzian broadening |
-| `multiplets.py` | LS multiplets: `list_lines`, `find_line`, `ls_line`, `ls_reduced_element` |
-| `line_data.py` | JSON line files: `load_lines`, `save_lines`, `validate_line`; the entry format |
-| `data/ls_lines.json` | the LS multiplets (level energies, J, g_J, masses) |
-| `hydrogen_like.py` | hydrogen-like ions: Dirac + Lamb energies, radial integrals, `hydrogen_like(ion)` |
-| `elements.py` | element symbols, standard atomic weights, `parse_spectrum` (spectroscopic or charge notation) |
-| `angular.py` | Wigner symbols and Clebsch–Gordan coefficients |
-| `constants.py` | physical constants from `scipy.constants` |
-| `plotting.py` | optional matplotlib helpers |
 
 ### Coupled terms (singlet–triplet mixing)
 
@@ -322,7 +194,7 @@ The gain shows only in the first calculation of a line, before the symbols are c
 
 A new object builds its basis, dipole matrices and component list once (cached on
 the object), so reuse the object when scanning the field. At each field the M blocks
-of all its manifolds are centred on their mean energy, padded into one stack and
+of all its manifolds are centered on their mean energy, padded into one stack and
 diagonalized in a single call: a closed form for 2×2 blocks (every hydrogen-like
 line), one batched `eigh` otherwise.
 
@@ -339,36 +211,11 @@ would underflow.
 
 | Script | Content |
 |---|---|
+| `example_usage.py` | the figure above |
 | `example_HeI_CVI.py` | He I and C VI profiles in high fields |
 | `example_HeI6678_12p5T.py` | He I 6678 at 12.5 T, Ti = 0.2, 1, 5 eV |
 | `example_DT_Balmer_alpha.py` | D and T Balmer α, 12.5 T and 0 T |
 | `resolution_requirements.py` | instrument FWHM needed to resolve the isotopes |
-
-## Tests
-
-`python -m pytest tests -q` runs the physics checks:
-
-| File | Checks |
-|---|---|
-| `test_ls_lines.py` | component counts and sum rules (total strength conserved, π : σ⁺ : σ⁻ = 1 : 1 : 1); weak-field anomalous Zeeman shifts, the singlet normal triplet, the Paschen-Back limit; coupled terms |
-| `test_line_data.py` | the JSON file, dict input, save/load round trip, validation errors |
-| `test_hydrogen_like.py` | radial integrals, field limit, l populations |
-| `test_dense_reference.py` | the block engine against an independent dense diagonalization |
-| `test_line_model.py` | `LineModel` against `components`; the closed-form 2×2 solver |
-| `test_stark.py` | `StarkLineModel`: F = 0 equals `LineModel`, linear Stark limit, field-direction invariance, polarizers, cache |
-| `test_broadening.py` | profile area and polarisation; FFT Voigt and numexpr paths against `scipy.special.voigt_profile` |
-| `test_split.py` | `method="split"` against the direct sum and scipy's Voigt (4 lines × 7 profiles × 3 grids, options, grid shapes, area, random width groups, numpy/numexpr, fallbacks, `auto`, both models), to 5·10⁻¹¹ of the peak |
-| `test_spectrum.py` | air wavelengths (NIST example, vacuum cut-offs) |
-| `test_nist.py` | `nist_line` from saved NIST extracts (`tests/data`): He I 5876 equals the catalogue, NIST g, parent inference, errors; the download test runs with `ZEEMANPB_NETWORK_TESTS=1` |
-| `test_elements.py` | spectrum names in both notations, hydrogen-like ions of any element, masses, the high-Z warning, Lyman α against NIST |
-| `test_polarizer.py` | `Polarizer`: crossed polarizers add to the unpolarized spectrum, equal (I + Q cos 2ψ)/2, limits of I, Q, V, agreement with the dipole vectors of `StarkLineModel` at F = 0 |
-| `test_angular.py` | Wigner symbols against sympy values; both backends |
-
-ADAS603/xPaschen, the historical reference for the project, was used for local
-comparisons (not distributed). zeemanpb differs from it where the C code approximates:
-it uses the exact factor g_s − g_L for the coupling of the J levels of a term (the C code
-uses 1, a shift of up to about 3 mÅ at intermediate fields) and exact LS g_J values. The
-package runs independently of ADAS603 and xPaschen.
 
 ## Limitations
 
@@ -383,5 +230,4 @@ package runs independently of ADAS603 and xPaschen.
 * The line data give level energies but no singlet–triplet mixing amplitudes.
 * No hyperfine structure.
 
-[docs/missing_physics.md](docs/missing_physics.md) lists each missing effect with the conditions
-where it matters, its size in MCF plasmas, the work to add it and its estimated speed cost.
+Check [docs/missing_physics.md](docs/missing_physics.md) for more details.

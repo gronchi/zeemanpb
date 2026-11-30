@@ -48,7 +48,7 @@ which replace the unpolarized ones before the convolution; the weights at ψ and
 ψ + 90° add up to them. The same object works in :func:`~zeemanpb.line_profile`,
 :class:`~zeemanpb.Components`, :class:`~zeemanpb.LineModel` and
 :class:`~zeemanpb.StarkLineModel`. With an oblique electric field the sense of
-rotation matters: ψ turns from :math:`\hat{\mathbf e}_A` towards :math:`\hat{\mathbf e}_B`
+rotation matters: ψ turns from :math:`\hat{\mathbf e}_A` toward :math:`\hat{\mathbf e}_B`
 (the ``OBS.POL.ANG`` convention of EZSSS).
 
 Stokes vector
@@ -63,7 +63,7 @@ intensity,
    (I,Q,V)_{\sigma^\pm} = \left(\tfrac{1+\cos^2\theta}{2},\,-\tfrac{\sin^2\theta}{2},\,\pm\cos\theta\right).
 
 A linear polarizer at ψ transmits :math:`(I + Q\cos2\psi)/2`, an ideal circular
-analyser :math:`(I\pm V)/2`. :func:`~zeemanpb.stokes_weights`,
+analyzer :math:`(I\pm V)/2`. :func:`~zeemanpb.stokes_weights`,
 :meth:`~zeemanpb.Components.stokes`, :meth:`~zeemanpb.LineModel.stokes_discrete` and
 :meth:`~zeemanpb.LineModel.stokes_spectrum` return them, so one evaluation serves every
 polarizer angle.

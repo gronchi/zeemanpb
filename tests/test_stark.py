@@ -8,8 +8,8 @@ from zeemanpb.constants import ELECTRON_MASS_U
 from zeemanpb.stark import STARK_CM_PER_V_M
 
 
-def _binned(k, s, centres, tol=1e-6):
-    return np.array([s[np.abs(k - c) < tol].sum() for c in centres])
+def _binned(k, s, centers, tol=1e-6):
+    return np.array([s[np.abs(k - c) < tol].sum() for c in centers])
 
 
 @pytest.mark.parametrize("ion,nu,nl,B", [("D I", 3, 2, 1.0), ("He II", 4, 3, 2.0)])
@@ -20,9 +20,9 @@ def test_zero_field_equals_b_only_model(ion, nu, nl, B, theta, pol):
     b_only = zpb.LineModel(zpb.hydrogen_like(ion).transition(nu, nl))
     a = stark.discrete_spectrum(B, 0.0, theta_deg=theta, phi_deg=20.0, polarization=pol)
     b = b_only.discrete_spectrum(B, theta_deg=theta, polarization=pol)
-    centres = np.unique(np.round(b.wavenumber_cm, 5))
-    np.testing.assert_allclose(_binned(a.wavenumber_cm, a.strength, centres),
-                               _binned(b.wavenumber_cm, b.strength, centres), rtol=1e-10, atol=1e-12)
+    centers = np.unique(np.round(b.wavenumber_cm, 5))
+    np.testing.assert_allclose(_binned(a.wavenumber_cm, a.strength, centers),
+                               _binned(b.wavenumber_cm, b.strength, centers), rtol=1e-10, atol=1e-12)
     assert a.strength.sum() == pytest.approx(b.strength.sum(), rel=1e-12)
 
 

@@ -427,7 +427,7 @@
        {"J": 1.5, "energy_cm": 410336.1},
        {"J": 2.5, "energy_cm": 410340.1}]},
   "source": "NIST ASD energy levels (retrieved 2026-11-27); upper 5f 2F interval: hydrogenic estimate",
-  "note": "Upper 5f 2F: NIST gives one energy (449939.8 cm-1) for J = 5/2 and 7/2. The 1.0 cm-1 interval is the leading Dirac estimate for an outer electron seen by the +4 charge of the 1s2 core (0.9973 cm-1; the same estimate gives 3.90 cm-1 for the 4d 2D term, measured 4.0 cm-1). Taking the NIST energy as the centre of gravity of the pair is a modelling assumption."},
+  "note": "Upper 5f 2F: NIST gives one energy (449939.8 cm-1) for J = 5/2 and 7/2. The 1.0 cm-1 interval is the leading Dirac estimate for an outer electron seen by the +4 charge of the 1s2 core (0.9973 cm-1; the same estimate gives 3.90 cm-1 for the 4d 2D term, measured 4.0 cm-1). Taking the NIST energy as the center of gravity of the pair is a modeling assumption."},
  {
   "name": "C IV 5805",
   "transition": "1s2 (1S) 3s 2S - 3p 2P",

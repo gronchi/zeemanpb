@@ -1,12 +1,12 @@
 """zeemanpb - Zeeman / Paschen-Back line components and synthetic profiles.
 
-Wavelengths, strengths and polarisations of the components of LS-coupled
+Wavelengths, strengths and polarizations of the components of LS-coupled
 multiplets of many-electron atoms and ions (e.g. He I) and of hydrogen-like
 ions (e.g. C VI, D I) in arbitrary magnetic fields, plus broadened line profiles.
 Hydrogen-like lines can also be computed in a static electric field at any
 angle to B (StarkLineModel).
 
-Two routes share one engine: ``LSTransition.components`` returns labelled
+Two routes share one engine: ``LSTransition.components`` returns labeled
 components (M values, (term, J) labels, tables) for inspection; ``LineModel``
 and ``StarkLineModel`` return plain arrays of fixed length for fitting, with
 the last field's solution cached.

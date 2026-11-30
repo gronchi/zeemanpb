@@ -74,7 +74,7 @@ def validate_line(entry: dict) -> dict:
     Raises
     ------
     ValueError
-        Naming the line and the problem: missing or misspelt keys, J values not allowed
+        Naming the line and the problem: missing or misspelled keys, J values not allowed
         by L and S, a repeated J, l not changing by 1, or a parent that cannot couple to
         l and L.
     """
