@@ -21,6 +21,16 @@ LINES = {
 GAUSS_SUM = zpb.GaussianSum(offsets_A=[0.0, 0.08, -0.05], fwhm_A=[0.02, 0.05, 0.03], weights=[1.0, 0.3, 0.1])
 
 
+@pytest.mark.parametrize("direction", [1, -1])
+def test_centroid_of_asymmetric_linear_response(direction):
+    x = np.array([0, 0.1, 0.3]) + 5000
+    y = np.array([0, 1, 0])
+    inst = zpb.MeasuredInstrument(x[::direction], y[::direction])
+    # The centroid of this triangle is the mean of its three vertex coordinates.
+    assert inst.center_A == pytest.approx(x.mean(), abs=1e-12)
+    assert abs(inst.transfer(1e-4).imag) < 1e-14
+
+
 @pytest.fixture(scope="module", params=list(LINES))
 def line(request):
     make, Ti, half = LINES[request.param]

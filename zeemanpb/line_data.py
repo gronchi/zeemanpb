@@ -145,11 +145,15 @@ def load_lines(path: Optional[Union[str, os.PathLike]] = None) -> List[dict]:
         data = data.get("lines", None)
     if not isinstance(data, list):
         raise ValueError(f"{path or 'ls_lines.json'}: expected a list of lines, or an object with a 'lines' list")
+    return _validate_catalogue(data, path or "ls_lines.json")
+
+
+def _validate_catalogue(data, path):
     lines = [validate_line(d) for d in data]
     names = [d["name"] for d in lines]
     repeated = sorted({n for n in names if names.count(n) > 1})
     if repeated:
-        raise ValueError(f"{path or 'ls_lines.json'}: repeated line names {repeated}")
+        raise ValueError(f"{path}: repeated line names {repeated}")
     return lines
 
 
@@ -163,7 +167,7 @@ def save_lines(lines: Iterable[dict], path: Union[str, os.PathLike]):
     path : str or path-like
         Output file.
     """
-    lines = [validate_line(d) for d in lines]
+    lines = _validate_catalogue(lines, path)
     order = ["name", "transition", "mass_amu", "wavelength_A", "spin", "L_parent", "upper", "lower", "source", "note"]
     blocks = []
     for d in lines:

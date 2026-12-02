@@ -274,7 +274,8 @@ def line_profile_jacobian(comps: Components, wavelength_A, wrt=("Ti_eV",), Ti_eV
     Lorentzian half-width (``lorentz_fwhm_A``). Uniform grids use the split FFT
     evaluation, where a wavelength derivative is a factor :math:`i\omega`; Gaussian
     profiles on other grids, and small Gaussian problems on any grid, use direct
-    summation.
+    summation. A Voigt profile on a uniform grid that exceeds the FFT size limit
+    uses direct evaluation of the Faddeeva function and its derivatives.
 
     Parameters
     ----------
@@ -316,7 +317,7 @@ def line_profile_jacobian(comps: Components, wavelength_A, wrt=("Ti_eV",), Ti_eV
     w, strength = p.weight, comps.strength[p.keep]
     deg = np.pi / 180.0
     coef, kinds, owner = [], [], []                           # rows: coefficients, kind, parameter index
-    lorentz = None
+    lorentz_columns = []
     for k, name in enumerate(wrt):
         if name == "Ti_eV":
             if p.sigma2_per_eV is None:
@@ -336,7 +337,7 @@ def line_profile_jacobian(comps: Components, wavelength_A, wrt=("Ti_eV",), Ti_eV
         else:                                                 # lorentz_fwhm_A
             if not p.gamma > 0:
                 raise ValueError("the lorentz_fwhm_A derivative needs a positive Lorentzian width")
-            lorentz = k
+            lorentz_columns.append(k)
     coef = np.array(coef).reshape(len(kinds), len(w))
     J = np.zeros((len(wrt), grid.size))
     if not grid.size or not w.size:
@@ -350,17 +351,23 @@ def line_profile_jacobian(comps: Components, wavelength_A, wrt=("Ti_eV",), Ti_eV
         direct = gaussian and (method == "direct" or (
             method == "auto" and grid.size * w.size * (1 + len(kinds)) < SPLIT_AUTO_ELEMENTS))
         res = None if direct else _split_fft(grid, p.center, w, p.sigma, p.gamma, p.kernel,
-                                             (coef, kinds, lorentz is not None))
+                                             (coef, kinds, bool(lorentz_columns)))
         if res is None:
-            if p.gamma > 0 or p.kernel is not None:
-                raise ValueError("the Jacobian of a Voigt profile or with an instrument function needs a "
-                                 "uniform wavelength grid")
-            res = _direct_gaussian_rows(grid, p.center, w, p.sigma, coef, kinds)
+            if p.kernel is not None:
+                raise ValueError("this instrument function needs a uniform wavelength grid "
+                                 "and a fine grid within the FFT size limit")
+            if p.gamma > 0:
+                ascending = grid[::-1] if grid[-1] < grid[0] else grid
+                if _uniform_step(ascending, UNIFORM_TOL * p.sigma.min()) is None:
+                    raise ValueError("the Jacobian of a Voigt profile needs a uniform wavelength grid")
+                res = _direct_voigt_rows(grid, p.center, w, p.sigma, p.gamma, coef, kinds, bool(lorentz_columns))
+            else:
+                res = _direct_gaussian_rows(grid, p.center, w, p.sigma, coef, kinds)
         out, rows = res
         for r, k in enumerate(owner):
             J[k] += rows[r]
-        if lorentz is not None:
-            J[lorentz] = 0.5 * rows[-1]                       # gamma = lorentz_fwhm_A / 2
+        for column in lorentz_columns:
+            J[column] = 0.5 * rows[-1]                        # gamma = lorentz_fwhm_A / 2
     if normalize:
         area = _area(grid, out)
         if area > 0:
@@ -411,6 +418,49 @@ def _direct_gaussian_rows(grid, center, weight, sigma, coef, kinds):
 
 
 # ---------------------------------------------------------------- evaluation
+def _direct_voigt_rows(grid, center, weight, sigma, gamma, coef, kinds, lorentz_row):
+    """Voigt profile and derivative rows when the fine FFT grid is too large."""
+    from scipy.special import wofz
+    out = np.empty(grid.size)
+    rows = np.empty((len(kinds) + int(lorentz_row), grid.size))
+    scale = 1 / (np.sqrt(2) * sigma)
+    norm = 1 / (SQRT_2PI * sigma)
+    step = max(1, BLOCK_ELEMENTS // len(center))
+    for start in range(0, grid.size, step):
+        block = slice(start, start + step)
+        z = (grid[block, None] - center + 1j * gamma) * scale
+        w = wofz(z)
+        first = 2j / np.sqrt(np.pi) - 2 * z * w
+        second = -2 * (w + z * first) if 2 in kinds else None
+        # The recurrences subtract nearly equal terms far from the core.
+        # Differentiate the large-z series w(z) ~ i/sqrt(pi) * (1/z + 1/(2z^3) + ...).
+        far = np.abs(z) > 32
+        if far.any():
+            inv = 1 / z[far]
+            term = 1j / np.sqrt(np.pi) * inv
+            d1 = -term * inv
+            d2 = 2 * term * inv**2
+            for power in (3, 5, 7, 9, 11, 13):
+                term *= (power - 2) * 0.5 * inv**2
+                d1 -= power * term * inv
+                d2 += power * (power + 1) * term * inv**2
+            first[far] = d1
+            if second is not None:
+                second[far] = d2
+        profile = norm * w.real
+        out[block] = profile @ weight
+        derivatives = {0: profile}
+        if 1 in kinds:
+            derivatives[1] = -norm * scale * first.real       # derivative in the center
+        if second is not None:
+            derivatives[2] = norm * scale**2 * second.real
+        for r, kind in enumerate(kinds):
+            rows[r, block] = derivatives[kind] @ coef[r]
+        if lorentz_row:
+            rows[-1, block] = (-norm * scale * first.imag) @ weight
+    return out, rows
+
+
 def _direct(grid, center, weight, sigma, gamma, use_fft):
     """method="direct": Gaussian sum, Lorentzian sum, or Voigt (FFT on uniform grids, else per component)."""
     if gamma == 0:

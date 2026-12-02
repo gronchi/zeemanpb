@@ -56,6 +56,15 @@ def test_save_load_round_trip_and_user_file(tmp_path):
         zpb.ls_line("My He I 7065")                 # not in the package's lines
 
 
+def test_save_duplicate_names_preserves_catalogue(tmp_path):
+    path = tmp_path / "lines.json"
+    zpb.save_lines([HE_7065], path)
+    original = path.read_bytes()
+    with pytest.raises(ValueError, match="repeated line names"):
+        zpb.save_lines(iter([HE_7065, HE_7065]), path)
+    assert path.read_bytes() == original
+
+
 def test_package_file_is_in_save_format(tmp_path):
     """The package file is exactly what save_lines writes, so edits can be re-saved without noise."""
     path = tmp_path / "copy.json"

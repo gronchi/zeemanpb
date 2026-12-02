@@ -137,6 +137,26 @@ def test_stark_profile_parameters():
         stark.spectrum_and_jacobian(wl, wrt=("theta_deg",), **base)
 
 
+@pytest.mark.parametrize("descending", [False, True])
+def test_narrow_lorentzian_on_uniform_grid(descending):
+    model = zpb.LineModel("He I 5876")
+    wl = np.linspace(5873, 5879, 1000)
+    if descending:
+        wl = wl[::-1]
+    base = dict(B=2.5, Ti_eV=2.0, v_los_kms=2.0, theta_deg=50.0,
+                instrument_fwhm_A=0.03, lorentz_fwhm_A=1e-6)
+    _check(model, wl, base, tuple(base)[1:], scale={"lorentz_fwhm_A": 0.005})
+
+
+def test_repeated_lorentzian_column():
+    model = zpb.LineModel("He I 5876")
+    wl = np.linspace(5873, 5879, 1000)
+    _, J = model.spectrum_and_jacobian(wl, B=2.5, Ti_eV=2, lorentz_fwhm_A=0.1,
+                                       wrt=("lorentz_fwhm_A", "Ti_eV", "lorentz_fwhm_A"))
+    assert np.abs(J[:, 0]).max() > 0
+    np.testing.assert_array_equal(J[:, 0], J[:, 2])
+
+
 def test_fit_with_jacobian():
     model = zpb.LineModel("He I 5876")
     wl = np.linspace(5873, 5879, 1500)

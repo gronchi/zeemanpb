@@ -241,7 +241,11 @@ class MeasuredInstrument(Instrument):
         y = y / area
         if isinstance(center, str):
             if center == "centroid":
-                c = trapezoid(x * y, x)
+                # Integrate x*y on each linear segment, relative to the first sample.
+                dx = np.diff(x)
+                segment_area = dx * (y[:-1] + y[1:]) / 2
+                moment = dx**2 * (y[:-1] + 2 * y[1:]) / 6
+                c = x[0] + np.sum((x[:-1] - x[0]) * segment_area + moment)
             elif center == "peak":
                 c = x[np.argmax(y)]
             else:
