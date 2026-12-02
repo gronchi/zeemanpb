@@ -1,9 +1,9 @@
-# Missing physics in zeemanpb
+# Physics scope of zeemanpb
 
 zeemanpb is built for fast line fitting in magnetic-confinement fusion (MCF) plasmas.
-This document lists the physics it leaves out. For each item it gives when the item
-starts to matter, how large it is under typical MCF conditions, how much work adding
-it would take, and how much it would slow the hot call of a fit.
+This document lists what it includes and what it leaves out. For each missing item
+it gives when the item starts to matter, how large it is under typical MCF conditions,
+how much work adding it would take, and how much it would slow the hot call of a fit.
 
 ## What is included
 
@@ -21,7 +21,8 @@ it would take, and how much it would slow the hot call of a fit.
 * Air wavelengths (Peck & Reeder, with the NIST ranges).
 * Profiles: Gaussian (Doppler ⊕ instrument) and one common Lorentzian width, evaluated
   by Gaussian splitting with one FFT convolution (`method="split"`, the default for
-  Voigt profiles) or directly with an FFT Voigt.
+  Voigt profiles) or directly with an FFT Voigt; optionally convolved with an
+  instrument function (sum of Gaussians, Voigt, trapezoid or measured).
 
 ## Summary
 

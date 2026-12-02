@@ -41,7 +41,7 @@ def _components(line, B=3.0):
     return tr.components(B)
 
 
-def _centre(c):
+def _center(c):
     return float(np.average(c.wavelength_A(True), weights=c.strength))
 
 
@@ -67,7 +67,7 @@ def components():
 def test_split_matches_reference(components, line, profile, grid):
     c = components[line]
     half, n = GRIDS[grid]
-    lam0 = _centre(c)
+    lam0 = _center(c)
     wl = np.linspace(lam0 - half, lam0 + half, n)
     kw = dict(theta_deg=60.0, **PROFILES[profile])
     ref = _reference(c, wl, **kw)
@@ -83,7 +83,7 @@ def test_split_matches_reference(components, line, profile, grid):
 ])
 def test_split_profile_options(components, kw, option):
     c = components["He I 5876"]
-    lam0 = _centre(c) if option.get("air", True) else float(np.average(c.wavelength_A(False), weights=c.strength))
+    lam0 = _center(c) if option.get("air", True) else float(np.average(c.wavelength_A(False), weights=c.strength))
     wl = np.linspace(lam0 - 4.0, lam0 + 4.0, 1000)
     kw = {**kw, **option}
     ref = _reference(c, wl, **kw)
@@ -94,7 +94,7 @@ def test_split_profile_options(components, kw, option):
 def test_split_grid_shapes(components, kw):
     """Descending and 2-D grids, normalization, and a grid off to one side of the line."""
     c = components["C III 4647"]
-    lam0 = _centre(c)
+    lam0 = _center(c)
     wl = np.linspace(lam0 - 3.0, lam0 + 3.0, 1200)
     ref = _reference(c, wl, **kw)
     assert _err(zpb.line_profile(c, wl[::-1], method="split", **kw)[::-1], ref) < TOL
@@ -115,7 +115,7 @@ def test_split_far_grid_is_zero(components):
 def test_split_area(components):
     """The integral equals the sum of the weighted strengths (Gaussian and Voigt)."""
     c = components["C VI 8-7"]
-    lam0 = _centre(c)
+    lam0 = _center(c)
     total = c.weighted(60.0).sum()
     wl = np.linspace(lam0 - 10.0, lam0 + 10.0, 8001)
     g = zpb.line_profile(c, wl, Ti_eV=5.0, theta_deg=60.0, method="split")
@@ -155,7 +155,7 @@ def test_split_numpy_and_numexpr_paths(monkeypatch, components, use_numexpr, gam
     else:
         monkeypatch.setattr(broadening, "_numexpr", None)
     c = components["C VI 8-7"]
-    lam0 = _centre(c)
+    lam0 = _center(c)
     wl = np.linspace(lam0 - 3.0, lam0 + 3.0, 2000)
     kw = dict(Ti_eV=1.0, lorentz_fwhm_A=2 * gamma)
     assert _err(zpb.line_profile(c, wl, method="split", **kw), _reference(c, wl, **kw)) < TOL
@@ -164,7 +164,7 @@ def test_split_numpy_and_numexpr_paths(monkeypatch, components, use_numexpr, gam
 def test_split_falls_back_off_uniform_grids(components):
     """Non-uniform grids, single points and use_fft=False give exactly the direct result."""
     c = components["He I 5876"]
-    lam0 = _centre(c)
+    lam0 = _center(c)
     rng = np.random.default_rng(0)
     for wl in (np.sort(lam0 + rng.uniform(-3, 3, 500)), np.array([lam0])):
         for kw in (dict(Ti_eV=5.0), dict(Ti_eV=5.0, lorentz_fwhm_A=0.1)):
@@ -182,14 +182,14 @@ def test_split_falls_back_off_uniform_grids(components):
 def test_auto_method_choice(components):
     """auto: split for Voigt profiles and large Gaussian ones, direct for small Gaussian ones."""
     c = components["He I 5876"]
-    lam0 = _centre(c)
+    lam0 = _center(c)
     small = np.linspace(lam0 - 3, lam0 + 3, 200)
     assert len(small) * len(c.strength) < broadening.SPLIT_AUTO_ELEMENTS
     for wl, kw, expect in ((small, dict(Ti_eV=5.0), "direct"),
                            (small, dict(Ti_eV=5.0, lorentz_fwhm_A=0.1), "split")):
         assert np.array_equal(zpb.line_profile(c, wl, **kw), zpb.line_profile(c, wl, method=expect, **kw))
     big = components["C VI 8-7"]
-    wl = np.linspace(_centre(big) - 3, _centre(big) + 3, 4000)
+    wl = np.linspace(_center(big) - 3, _center(big) + 3, 4000)
     assert np.array_equal(zpb.line_profile(big, wl, Ti_eV=5.0),
                           zpb.line_profile(big, wl, Ti_eV=5.0, method="split"))
 

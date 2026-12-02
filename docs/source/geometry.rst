@@ -68,6 +68,30 @@ analyzer :math:`(I\pm V)/2`. :func:`~zeemanpb.stokes_weights`,
 :meth:`~zeemanpb.LineModel.stokes_spectrum` return them, so one evaluation serves every
 polarizer angle.
 
+Example
+-------
+
+He I 6678 (:math:`2p\,^1P_1 - 3d\,^1D_2`) has the normal Zeeman triplet, which shows
+the weights directly (``examples/example_polarization.py``):
+
+.. code-block:: python
+
+    model = zpb.LineModel("He I 6678")
+    I = model.spectrum(wl, B=3.0, theta_deg=60, Ti_eV=1.0)                  # unpolarized
+    I_pi = model.spectrum(wl, B=3.0, theta_deg=90, Ti_eV=1.0,
+                          polarization=zpb.Polarizer(0))                    # along projected B
+    I, Q, V = model.stokes_spectrum(wl, B=3.0, theta_deg=30, Ti_eV=1.0)
+    right, left = (I + V) / 2, (I - V) / 2                                  # circular analyzer
+
+.. figure:: ../../examples/output/polarization.png
+   :width: 100%
+
+   He I 6678 at 3 T, Ti = 1 eV. Left: the π component fades as :math:`\sin^2\theta` and
+   the σ components grow as :math:`(1+\cos^2\theta)/2` toward θ = 0. Middle: at θ = 90° a
+   linear polarizer along the projected B (ψ = 0°) passes only π, across it (ψ = 90°) only
+   σ; the two add up to the unpolarized profile. Right: at θ = 30° a circular analyzer
+   separates σ⁺ and σ⁻, while π (V = 0) is split equally between them.
+
 Spectral coordinates
 --------------------
 

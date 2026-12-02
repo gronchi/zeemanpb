@@ -44,7 +44,9 @@ from .line_data import load_lines, save_lines, validate_line
 from .nist import nist_levels, nist_line, read_nist_levels
 from .elements import Spectrum, parse_spectrum
 from .multiplets import find_line, list_lines, ls_line, ls_reduced_element
-from .broadening import doppler_sigma, line_profile, stokes_profile
+from .broadening import JACOBIAN_PARAMETERS, doppler_sigma, line_profile, line_profile_jacobian, stokes_profile
+from .instrument import (GaussianInstrument, GaussianSum, Instrument, MeasuredInstrument,
+                         TrapezoidInstrument, VoigtInstrument)
 from .radiator import Eigenstates, LSManifold, LSTerm, LSTransition, TransitionSum
 from .spectrum import (POLARIZATIONS, Components, DiscreteSpectrum, Polarizer, polarization_weight,
                        stokes_weights, vacuum_to_air)

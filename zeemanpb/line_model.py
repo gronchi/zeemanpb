@@ -193,3 +193,16 @@ class LineModel:
         from .broadening import line_profile
         return line_profile(self.components(B), wavelength_A, Ti_eV=Ti_eV, theta_deg=theta_deg,
                             polarization=polarization, **profile_options)
+
+    def spectrum_and_jacobian(self, wavelength_A, B: float, theta_deg: float = 90.0, Ti_eV: float = 0.0,
+                              polarization="all", wrt=("Ti_eV",), **profile_options):
+        """:meth:`spectrum` and its derivatives with respect to ``wrt`` (see :func:`zeemanpb.line_profile_jacobian`).
+
+        Returns
+        -------
+        tuple of ndarray
+            ``(I, J)``; for a 1-D grid ``J[:, k]`` is the derivative with respect to ``wrt[k]``.
+        """
+        from .broadening import line_profile_jacobian
+        return line_profile_jacobian(self.components(B), wavelength_A, wrt=wrt, Ti_eV=Ti_eV,
+                                     theta_deg=theta_deg, polarization=polarization, **profile_options)

@@ -13,6 +13,7 @@ API reference
    stark
    spectrum
    broadening
+   instrument
    angular
    elements
    constants
@@ -46,8 +47,12 @@ Main names
      - component wavelengths [Å]
    * - ``line_profile(components, wavelength_A, Ti_eV, ...)``
      - broadened spectrum
+   * - ``GaussianInstrument``, ``GaussianSum``, ``VoigtInstrument``, ``TrapezoidInstrument``, ``MeasuredInstrument``
+     - instrument functions, passed as ``instrument=``
+   * - ``line_profile_jacobian(components, wavelength_A, wrt, ...)``
+     - profile and its derivatives (``JACOBIAN_PARAMETERS``)
    * - ``LineModel(line)``
-     - repeated evaluation for fitting (B, angle, polarization, profile)
+     - repeated evaluation for fitting (B, angle, polarization, profile); ``spectrum_and_jacobian``
    * - ``StarkLineModel(ion, n_upper, n_lower)``
      - hydrogen-like lines in B and a static electric field
    * - ``Polarizer(angle_deg)``, ``stokes_weights``, ``stokes_profile``
@@ -83,7 +88,9 @@ Package layout
    * - ``stark.py``
      - ``StarkLineModel``: hydrogen-like n shells in magnetic and electric fields
    * - ``broadening.py``
-     - ``line_profile``, ``doppler_sigma``: Doppler, instrument and Lorentzian broadening
+     - ``line_profile``, ``doppler_sigma``: Doppler, instrument and Lorentzian broadening; ``line_profile_jacobian``
+   * - ``instrument.py``
+     - instrument functions: ``GaussianSum``, ``VoigtInstrument``, ``TrapezoidInstrument``, ``MeasuredInstrument``
    * - ``multiplets.py``
      - LS multiplets: ``list_lines``, ``find_line``, ``ls_line``, ``ls_reduced_element``
    * - ``line_data.py``

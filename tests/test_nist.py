@@ -24,7 +24,7 @@ def test_read_table():
         read_nist_levels("a,b\n1,2\n")
 
 
-def test_he_i_5876_equals_the_catalogue():
+def test_he_i_5876_equals_the_catalog():
     entry = zpb.nist_line("He I", lower=("1s.2p", "3P*"), upper=("1s.3d", "3D"), mass_amu=4.0026,
                           levels=_levels("He I"), name="He I 5876 from NIST")
     ref = zpb.find_line("(4)He I 5876")

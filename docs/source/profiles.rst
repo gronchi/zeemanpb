@@ -20,6 +20,73 @@ and instrument widths in quadrature and the Lorentzian half-width is common to t
 Profiles are area-normalized: over the full wavelength axis the integral equals the sum
 of the observed strengths; ``normalize=True`` rescales the sampled integral to one.
 
+Instrument functions
+--------------------
+
+The response of the spectrometer to a monochromatic line, the instrument function K, is
+the same for all components, so the observed profile is the plasma profile convolved
+once with it:
+
+.. math::
+
+   I_{\rm obs}(\lambda) = \int I(\lambda - d)\,K(d)\,\mathrm{d}d,\qquad
+   \int K(d)\,\mathrm{d}d = 1 .
+
+``instrument_fwhm_A`` is a Gaussian K. Other shapes (:mod:`zeemanpb.instrument`) are
+passed as ``instrument=`` to :func:`~zeemanpb.line_profile`,
+:meth:`~zeemanpb.LineModel.spectrum`, :meth:`~zeemanpb.LineModel.stokes_spectrum` and
+:meth:`~zeemanpb.StarkLineModel.spectrum`:
+
+.. code-block:: python
+
+    zpb.GaussianInstrument(fwhm_A=0.12, offset_A=0.0)
+    zpb.GaussianSum(offsets_A=[0.0, 0.25], fwhm_A=[0.08, 0.10], weights=[1.0, 0.15])  # a ghost
+    zpb.VoigtInstrument(gauss_fwhm_A=0.05, lorentz_fwhm_A=0.02)
+    zpb.TrapezoidInstrument(top_A=0.06, base_A=0.16)   # top = base: rectangle; top = 0: triangle
+    zpb.MeasuredInstrument(offset_A, values, center="centroid")   # or "peak", or a wavelength
+
+    I = he.spectrum(wl, B=3.0, Ti_eV=0.5, instrument=inst)     # inst: one of the above
+
+.. figure:: ../../examples/output/instrument.png
+   :width: 100%
+
+   Instrument functions (top) and He I 5876 at 3 T and Ti = 0.5 eV without them and
+   convolved with each (bottom); the areas are equal. The measured function is
+   synthetic: an asymmetric peak sampled every 0.01 Å with 1 % noise
+   (``examples/example_instrument.py``).
+
+- A sum of Gaussians describes shoulders, ghosts and asymmetric peaks; a rectangle a
+  wide slit; a triangle equal entrance and exit slits.
+- A measured function is linear between its samples and zero outside them. Its zero
+  offset is the centroid of the samples, the highest sample or a given wavelength (e.g.
+  the known wavelength of the calibration line). That zero is the wavelength reference
+  of the fitted line, so it matters for shifts and velocities.
+- A measured function is used as given: subtract the background and cut or taper noisy
+  wings before. It also contains the width of the calibration line; when that width is
+  not negligible, fit a ``GaussianSum`` or ``VoigtInstrument`` to the measurement with
+  the line width included, rather than deconvolving it.
+- ``instrument_fwhm_A`` and ``instrument=`` may be combined.
+
+A single Gaussian and a Voigt add to :math:`\sigma_i` and :math:`\gamma`, so they keep
+every evaluation path at no cost. The other shapes are applied in the split evaluation,
+which multiplies the Fourier transform of the plasma profile by the exact transform of
+the kernel, :math:`\hat K(\omega) = \int K(d)\,e^{-i\omega d}\,\mathrm{d}d`:
+
+- sum of Gaussians: :math:`\hat K = \sum_j w_j \exp(-\sigma_j^2\omega^2/2 - i\omega\delta_j)`;
+- trapezoid, a rectangle of width :math:`a = (W_{\rm base} + W_{\rm top})/2` convolved with
+  one of width :math:`b = (W_{\rm base} - W_{\rm top})/2`:
+  :math:`\hat K = \mathrm{sinc}(\omega a/2)\,\mathrm{sinc}(\omega b/2)`, with
+  :math:`\mathrm{sinc}\,x = \sin x / x`;
+- measured: the integral over each linear segment in closed form; for equally spaced
+  samples the segments are summed as a polynomial in :math:`e^{-i\omega\Delta}`.
+
+The fine grid resolves the narrowest Gaussian of the plasma profile, so the sampled
+profile is band-limited and the product is the exact convolution, also for kernels with
+steps or corners. The transform is cached for the last frequency grid, so a fit on a
+fixed wavelength grid calculates it once. These shapes therefore need a uniform grid and
+a Doppler or Gaussian width. Without any width the components are lines and the profile
+is :math:`\sum_i S_i^{\rm obs} K(\lambda - \lambda_i)`, on any grid.
+
 Methods
 -------
 

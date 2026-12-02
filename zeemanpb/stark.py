@@ -297,3 +297,20 @@ class StarkLineModel:
         c = self.components(B, F, field_angle_deg, theta_deg, phi_deg, polarization)
         return line_profile(c, wavelength_A, Ti_eV=Ti_eV, theta_deg=theta_deg, polarization="none",
                             **profile_options)
+
+    def spectrum_and_jacobian(self, wavelength_A, B: float, F: float = 0.0, field_angle_deg: float = 90.0,
+                              theta_deg: float = 90.0, phi_deg: float = 0.0, Ti_eV: float = 0.0,
+                              polarization="all", wrt=("Ti_eV",), **profile_options):
+        """:meth:`spectrum` and its derivatives with respect to profile parameters.
+
+        ``wrt`` takes ``"Ti_eV"``, ``"v_los_kms"``, ``"instrument_fwhm_A"`` and
+        ``"lorentz_fwhm_A"`` (see :func:`zeemanpb.line_profile_jacobian`); the viewing
+        angles enter the Stark weights and are not differentiated here.
+        """
+        from .broadening import line_profile_jacobian
+        for name in wrt:
+            if name in ("theta_deg", "polarizer_angle_deg"):
+                raise ValueError(f"StarkLineModel.spectrum_and_jacobian does not differentiate {name}")
+        c = self.components(B, F, field_angle_deg, theta_deg, phi_deg, polarization)
+        return line_profile_jacobian(c, wavelength_A, wrt=wrt, Ti_eV=Ti_eV, theta_deg=theta_deg,
+                                     polarization="none", **profile_options)

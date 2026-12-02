@@ -26,6 +26,9 @@ This covers any number of J levels and several coupled terms:
 - **Paschen–Back limit**: the states approach the uncoupled
   :math:`|L M_L, S M_S\rangle` basis.
 
+The solver always diagonalizes the full Hamiltonian, and these limits describe what its
+solution reduces to.
+
 A tabulated (measured) :math:`g_J` replaces the calculated diagonal factor where the
 line data give one (``use_tabulated_g=True``, the default).
 

@@ -21,6 +21,6 @@ Limitations
 - Ideal polarizers only: no finite extinction, retarders, partially polarizing optics
   or magneto-optical effects; :class:`~zeemanpb.StarkLineModel` has no Stokes output.
 
-``docs/missing_physics.md`` lists each missing effect with the conditions where it
+``docs/physics_scope.md`` lists each missing effect with the conditions where it
 matters, its size in magnetic-confinement fusion plasmas, the work to add it and its
 estimated speed cost.

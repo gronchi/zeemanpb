@@ -41,6 +41,11 @@ he = zpb.LineModel("He I 5876")
 wl = np.linspace(5874, 5878, 3000)
 I = he.spectrum(wl, B=3.0, Ti_eV=2.0, instrument_fwhm_A=0.02)
 
+# C III 4647 (2s3s 3S – 2s3p 3P°: 4647.4, 4650.3, 4651.5 Å) at 2.5 T, Ti = 10 eV
+ciii = zpb.LineModel("C III 4647")
+wl3 = np.linspace(4645, 4654, 3000)
+I3 = ciii.spectrum(wl3, B=2.5, Ti_eV=10)
+
 # C VI 5290 Å (n = 8 → 7) at 2.5 T, Ti = 300 eV, and its π / σ components
 cvi = zpb.LineModel(zpb.hydrogen_like("C VI").transition(8, 7))
 wl6 = np.linspace(5285, 5296, 4000)
@@ -58,7 +63,7 @@ For a broadened profile, supply a positive `Ti_eV`, `instrument_fwhm_A` or
 `lorentz_fwhm_A`. Each component's area equals its viewing-weighted strength.
 Use `normalize=True` for a total profile with unit area on the sampled grid.
 
-![He I 5876 at 3 T and C VI 8→7 at 2.5 T: components and profiles](examples/output/usage.png)
+![He I 5876 at 3 T, C III 4647 and C VI 8→7 at 2.5 T: profiles, with the C VI components](examples/output/usage.png)
 
 ### Line data
 
@@ -67,7 +72,7 @@ The bundled LS multiplets are in `zeemanpb/data/ls_lines.json`. Each entry's
 date where applicable. For C IV 2524, the `note` explains the estimated
 fine-structure splitting used for the unresolved upper term.
 
-The catalogue supplies measured Landé factors for the jK-coupled Kr I and Ne I
+The catalog supplies measured Landé factors for the jK-coupled Kr I and Ne I
 levels, the C I ground term, and C I 2p3s ¹P₁. For other levels the solver
 calculates the LS factor using g_s ≈ 2.00232 and g_L = 1 − m_e/M. It treats
 the jK-coupled levels as isolated. At 5 T, the estimated upper bound on the
@@ -75,7 +80,7 @@ shift from omitted level mixing is 0.1 mÅ for Kr I 1165 and 1236, and 8 mÅ
 for Kr I 7685. These second-order estimates scale as B².
 
 To add a line, use the same entry format in the bundled file, a separate JSON
-catalogue, or a Python dictionary.
+catalog, or a Python dictionary.
 
 ```python
 line = {
@@ -143,7 +148,45 @@ def residual(p):                     # data: measured spectrum on wl
 
 fit = least_squares(residual, x0=[3.0, 2.0, 1.0, 0.0],
                     bounds=([-np.inf, 0, 0, -np.inf], np.inf))
+```
 
+`spectrum_and_jacobian` returns the profile together with its exact derivatives with
+respect to `Ti_eV`, `v_los_kms`, `theta_deg`, `polarizer_angle_deg`, `instrument_fwhm_A`
+and `lorentz_fwhm_A` (`zpb.JACOBIAN_PARAMETERS`). The derivatives reuse the profile's own
+evaluation, so one call costs less than a finite-difference step for each parameter, and
+the optimizer needs fewer evaluations. The derivative with respect to B is not analytic
+yet; take it by a central difference:
+
+```python
+opts = dict(instrument_fwhm_A=0.02, normalize=True)
+
+def jacobian(p):
+    B, Ti, area, background = p
+    I, J = he.spectrum_and_jacobian(wl, B=B, Ti_eV=Ti, wrt=("Ti_eV",), **opts)   # J[:, k]: dI/d wrt[k]
+    h = 1e-4 * B
+    dB = (he.spectrum(wl, B=B + h, Ti_eV=Ti, **opts) - he.spectrum(wl, B=B - h, Ti_eV=Ti, **opts)) / (2 * h)
+    return np.column_stack([area * dB, area * J[:, 0], I, np.ones_like(I)])
+
+fit = least_squares(residual, x0=[3.0, 2.0, 1.0, 0.0], jac=jacobian,
+                    bounds=([-np.inf, 0, 0, -np.inf], np.inf))
+```
+
+`zpb.line_profile_jacobian(components, wl, wrt=...)` does the same for any components.
+The instrument width must be known, because Doppler and instrument Gaussians add in
+quadrature and the spectrum fixes only their combined width. Bound θ to 0–90°, since θ
+and 180° − θ give the same spectrum.
+
+`examples/example_fit_CIII4647.py` fits a synthetic C III 4647 spectrum with noise
+(fixed seed) for B, θ, Ti, the velocity, the area and the background. It compares finite
+differences, the analytic Jacobian and, when JAX is installed, the same profile written
+in JAX (`jax.jit`, derivatives by `jax.jacfwd`). All three reach the same parameters.
+JAX is faster for small problems like this one, with few components on a short grid. Its
+direct sum grows as components × pixels, so for many components (C VI 8→7) the split FFT
+of zeemanpb is faster.
+
+![Fit of a synthetic C III 4647 spectrum](examples/output/fit_CIII4647.png)
+
+```python
 # hydrogen-like lines in B and a static electric field F [V/m] at any angle to B
 stark = zpb.StarkLineModel("C VI", 8, 7)
 I = stark.spectrum(np.linspace(5285, 5296, 4000), B=2.5, F=2e5, field_angle_deg=90,
@@ -155,6 +198,19 @@ mixes l and, when oblique to B, also mixes M. The discrete spectrum returns
 `delta_m=None`.
 The polarization is either unpolarized (`"all"`), unweighted (`"none"`) or a
 polarizer angle.
+
+### Instrument functions
+
+`instrument_fwhm_A` is a Gaussian instrument function. Other shapes are passed as
+`instrument=`: a sum of Gaussians (shoulders, ghosts), a Voigt, a trapezoid (rectangle,
+triangle) or a measured function. The convolution is exact and adds little to a call.
+
+```python
+inst = zpb.GaussianSum(offsets_A=[0.0, 0.25], fwhm_A=[0.08, 0.10], weights=[1.0, 0.15])
+inst = zpb.TrapezoidInstrument(top_A=0.06, base_A=0.16)
+inst = zpb.MeasuredInstrument(offset_A, values)        # calibration line, zero at its centroid
+I = he.spectrum(wl, B=3.0, Ti_eV=0.5, instrument=inst)
+```
 
 ### Coupled terms (singlet–triplet mixing)
 
@@ -229,6 +285,9 @@ underflow.
 | `example_usage.py` | the figure above |
 | `example_HeI_CVI.py` | He I and C VI profiles in high fields |
 | `example_HeI6678_12p5T.py` | He I 6678 at 12.5 T, Ti = 0.2, 1, 5 eV |
+| `example_instrument.py` | He I 5876 with four instrument functions |
+| `example_polarization.py` | He I 6678 at 3 T: viewing angle, linear polarizer, circular analyzer |
+| `example_fit_CIII4647.py` | fit of a synthetic C III 4647 spectrum: finite differences, analytic Jacobian, JAX |
 | `example_DT_Balmer_alpha.py` | D and T Balmer α, 12.5 T and 0 T |
 
 ## Limitations
@@ -247,4 +306,4 @@ underflow.
 * The line data give level energies but no singlet–triplet mixing amplitudes.
 * No hyperfine structure.
 
-Check [docs/missing_physics.md](docs/missing_physics.md) for more details.
+Check [docs/physics_scope.md](docs/physics_scope.md) for more details.
